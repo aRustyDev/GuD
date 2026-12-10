@@ -1,6 +1,6 @@
 # GUD data governance
 
-**Proposed; no hosted operation or qualification performed.** Analysis baseline `6f978c5ce3b9530123d6e893546df2d2014683c7`; [Worker specifications](../worker-specs/index.md), [contracts](../worker-specs/contracts.md), [requirements](../../design/features.md), [BDD](../../design/bdd/index.md), [draft provenance](../../design/provenance.json). The Phase 4 seam-index summary was author-confirmed, checkpointed at `9788b71a267aee908d92e067bf62c5f7a3acabb3`, and independently reviewed with a pass. Phase 5 analysis remains based on the previously accepted `6f978c5ce3b9530123d6e893546df2d2014683c7`; independent review of this Phase 5 bundle is pending.
+**Proposed; no hosted operation or qualification performed.** Analysis baseline `6f978c5ce3b9530123d6e893546df2d2014683c7`; [Worker specifications](../worker-specs/index.md), [contracts](../worker-specs/contracts.md), [requirements](../../design/features.md), [BDD](../../design/bdd/index.md), [draft provenance](../../design/provenance.json). The Phase 4 seam-index summary was author-confirmed, checkpointed at `9788b71a267aee908d92e067bf62c5f7a3acabb3`, and independently reviewed with a pass. Phase 5 analysis remains based on the previously accepted `6f978c5ce3b9530123d6e893546df2d2014683c7`; no standalone Phase 5 independent review is recorded; final corpus review remains pending.
 
 [Data flows](data-flows.md) · [Copy and retention](copy-retention.md) · [Permissions](permissions.md) · [Bootstrap and cleanup](bootstrap.md)
 

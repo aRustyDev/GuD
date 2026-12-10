@@ -1,6 +1,6 @@
 # GUD runtime comparison and qualification plan
 
-**Proposed; no runtime, speed, cost or memory measurements have been made.** Analysis baseline `bf040ccfbedc85a6a4e558e7f63e863568b966ec`. Read with the [Worker specifications](../worker-specs/index.md), [data governance](../data-governance/index.md), [seam inventory](../../service-seams/production/index.md), [contract register](../worker-specs/contracts.md) and [source provenance](../../design/provenance.json). Stage placement is provisional pending stage reconciliation. Independent review and hosted qualification are pending.
+**Proposed; no runtime, speed, cost or memory measurements have been made.** Analysis baseline `bf040ccfbedc85a6a4e558e7f63e863568b966ec`. Read with the [Worker specifications](../worker-specs/index.md), [data governance](../data-governance/index.md), [seam inventory](../../service-seams/production/index.md), [contract register](../worker-specs/contracts.md) and [source provenance](../../design/provenance.json). Stage placement in this analysis was provisional at its baseline; see the later [stage reconciliation](../stages/canonical/index.md). No standalone Phase 6 independent review is recorded; hosted qualification and final corpus review remain open.
 
 The proposed deterministic domain core is Rust; **all Wasm is Rust**. Repository authority remains a single writer per repository for every candidate and stage. Candidates are alternatives or diagnostic controls, never simultaneously authoritative writers. No alternate production authority is implied.
 

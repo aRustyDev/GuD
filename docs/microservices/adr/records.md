@@ -1,6 +1,6 @@
 # GUD decision records
 
-[Index](index.md) · [Canonical stages](../stages/canonical/index.md) · [Task graph](../tasks/index.md) · [Roadmap](../roadmap/index.md). Each record is scoped to the design baseline `bbd54d3b283864f10a6e1f8322ad7bde52aa38f5`; no implementation or measured evidence is asserted. Role owners are proposed and unassigned. Independent ADR review is pending.
+[Index](index.md) · [Canonical stages](../stages/canonical/index.md) · [Task graph](../tasks/index.md) · [Roadmap](../roadmap/index.md). Each record is scoped to the design baseline `bbd54d3b283864f10a6e1f8322ad7bde52aa38f5`; no implementation or measured evidence is asserted. Role owners are proposed and unassigned. The independent Phase 12 ADR design review passed at `e4c787882ea89cd955e5c91a637f01703ac84411` (phase-12-review-03); final corpus review remains pending.
 
 <a id="d1"></a>
 ## D1 · D1. Repository revision identity

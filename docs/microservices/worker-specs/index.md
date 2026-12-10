@@ -1,6 +1,6 @@
 # GUD Worker and companion specifications
 
-**Proposed; no implementation or provider qualification is implied.** Phase 4 is based on accepted seam revision `188f78e0953e921878da32518c1ad6232757acea`; [seam inventory](../../service-seams/production/index.md), [comparison ledger](../../service-seams/production/comparison-ledger.md), [captured draft provenance](../../design/provenance.json), and [BDD scenarios](../../design/bdd/index.md) retain source scope. Fresh independent Phase 4 review is pending. All schemas, TTLs, limits, principal names, exact transports and error encodings are open decisions. No cross-project contract has been identified; ownership remains open.
+**Proposed; no implementation or provider qualification is implied.** Phase 4 is based on accepted seam revision `188f78e0953e921878da32518c1ad6232757acea`; [seam inventory](../../service-seams/production/index.md), [comparison ledger](../../service-seams/production/comparison-ledger.md), [captured draft provenance](../../design/provenance.json), and [BDD scenarios](../../design/bdd/index.md) retain source scope. Phase 4 independent design review passed at `6f978c5ce3b9530123d6e893546df2d2014683c7` (phase-04-review-02), and the subsequent seam summary passed at `9788b71a267aee908d92e067bf62c5f7a3acabb3` (phase-04-review-03). All schemas, TTLs, limits, principal names, exact transports and error encodings are open decisions. No cross-project contract has been identified; ownership remains open.
 
 [Contract register](contracts.md) · [Architecture and workflows](flows.html) · [API](api.md) · [Directory](directory.md) · [Authority](authority.md) · [Adapters](adapters.md) · [Jobs](jobs.md) · [Projection](projection.md) · [Recovery](recovery.md) · [Native companions](native.md)
 
@@ -36,7 +36,7 @@ See the [data-governance bundle](../data-governance/index.md) for synthetic flow
 
 ## Phase 6 runtime analysis
 
-See the [runtime comparison and qualification plan](../runtime-analysis/index.md); all results are hypotheses pending independent review and experiments.
+See the [runtime comparison and qualification plan](../runtime-analysis/index.md); all performance results are hypotheses pending experiments and final corpus review.
 
 ## Reconciled stages
 
