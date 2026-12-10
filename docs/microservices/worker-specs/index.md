@@ -37,3 +37,7 @@ See the [data-governance bundle](../data-governance/index.md) for synthetic flow
 ## Phase 6 runtime analysis
 
 See the [runtime comparison and qualification plan](../runtime-analysis/index.md); all results are hypotheses pending independent review and experiments.
+
+## Reconciled stages
+
+See the [canonical stage reconciliation](../stages/canonical/index.md) for the proposed role, feature and handoff ledger; the independently reviewed forward and backward drafts remain preserved.
