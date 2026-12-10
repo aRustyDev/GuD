@@ -1,0 +1,17 @@
+# Proposed contract register
+
+[Bundle](index.md) · [Flow views](flows.html) · [Seam contracts](../../service-seams/production/index.md#contracts-and-write-ownership). Schema, transport versions, identity issuer, size and TTL are unknown; all grants are least-scope proposals requiring account-specific qualification.
+
+| ID | Producer → consumer and scoped authority | Required fields, outcomes and retry |
+| --- | --- | --- |
+| <a id="int-tenant"></a>int-tenant | Directory → repository authority; initialize only stable repository ID in tenant scope. | Tenant, namespace, stable repo ID, reservation ID/version; idempotent initialization, activate or reconcile; rename reserves new mapping before retiring old. No cross-DO atomicity. Conflict/expired reservation and compensation are open. |
+| <a id="int-command"></a>int-command | API → authority; authenticated, policy-scoped repository mutation. | Principal, tenant/repo, operation key and request fingerprint, expected head/generation, policy version, candidate/evidence and writer epoch; replay same key/fingerprint, conflict on changed payload; CAS failure has no effects. |
+| <a id="int-stage"></a>int-stage | API/job → scoped adapter; write only staging or immutable object under lease. | Upload ID, staging lease, immutable key, length, digest and manifest closure; verify independently after create/multipart completion; partial data is never published. |
+| <a id="int-pin"></a>int-pin | API/client → authority/adapter; authorized exact revision and bytes. | Principal, repo, revision, policy context, pin ID and expiry; reauthorize reads/lists/scans, deny expiry, missing data is incident; no silent head fallback. |
+| <a id="int-evidence"></a>int-evidence | Job/forge → authority; scoped submission, never ref mutation. | Job ID, authenticated evidence, candidate, base, generation, policy version and external source position; re-fetch authoritative state, reject stale or ABA-mismatched evidence. |
+| <a id="int-event"></a>int-event | Authority outbox → relay → projection; each principal scoped to its own leg. | Repo sequence, event ID, type/version, payload reference, checkpoint; detect gaps and retention loss, deduplicate or reconcile ambiguous external effects, acknowledge after successful derived write. |
+| <a id="int-recovery"></a>int-recovery | Operator/recovery → isolated store and authority; restore/verify/fence, no unilateral ref write. | Checkpoint, verified closure, policy, receipts, audit/event position, schema, credential state and fenced epoch; writes remain paused on uncertain fence. |
+| <a id="int-gc"></a>int-gc | Authority → GC executor; delete only fenced tombstone and lease scope. | Object identity, tombstone/fence, holds/pin state, deletion attempt/receipt; prohibit resurrection across physical deletion and reconcile delete-before-ack. |
+| <a id="int-delegation"></a>int-delegation | API → caller/adapter; narrow object/action/revision and TTL. | Principal, resource, scope, expiry, audit mode; presigned URLs are bearer credentials until expiry. Mediate when immediate revocation or centralized audit is required. |
+
+Operation keys identify an idempotent authority command and its request fingerprint; event IDs identify individual ordered events, job IDs identify attempts or jobs, upload IDs identify multipart transfers, lease IDs authorize temporary staging or pins, and epoch identifies writer authority. None is interchangeable. Exact generation, lifetimes, rotation and collision domains are open.

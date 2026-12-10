@@ -127,3 +127,7 @@ Operator owns self-service account, identity and IaC state. **Before:** verify a
 ## Revision-bound analysis
 
 [Phase 3 comparison, ownership and qualification ledger](comparison-ledger.md) records Cloudflare and native alternatives, tenant saga, operation controls, support independence and unresolved gates. The two-object first slice does not establish multi-table conformance. Existing captured architecture is historical proposed material; this inventory and ledger govern the revised proposal.
+
+## Phase 4 specifications
+
+See the [Worker and companion specification bundle](../../microservices/worker-specs/index.md) for proposed contracts and flows.

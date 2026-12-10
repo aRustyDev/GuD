@@ -96,3 +96,7 @@ Recovery jobs transfer immutable content and verify a checkpoint before exposing
 | Recovery | Last verified backup or mirror sequence and lag are observable. Missing content or divergence alerts operators. | Publish destination refs only after verification. Admit destination writes only with proven fencing. |
 
 The design still needs engine integration tests, repository contention and job sizing data, key-management decisions, compatibility profiles, and recovery exercises. [Open decisions](../../../design/decisions.md#open-decisions)
+
+## Phase 4 specifications
+
+See the [Worker and companion specification bundle](../../worker-specs/index.md) for proposed contracts and flows.
