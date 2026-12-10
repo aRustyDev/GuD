@@ -41,3 +41,7 @@ See the [runtime comparison and qualification plan](../runtime-analysis/index.md
 ## Reconciled stages
 
 See the [canonical stage reconciliation](../stages/canonical/index.md) for the proposed role, feature and handoff ledger; the independently reviewed forward and backward drafts remain preserved.
+
+## Phased roadmap
+
+The proposed [delivery roadmap](../roadmap/index.md) derives milestones from the reviewed task graph.

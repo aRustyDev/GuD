@@ -36,3 +36,7 @@ The JSON manifest is the sole dependency authority. Links below navigate its 55 
 ### G3
 
 [G3-BOOT](records.md#g3-boot), [G3-AUTH](records.md#g3-auth), [G3-DIR](records.md#g3-dir), [G3-DATA](records.md#g3-data), [G3-API](records.md#g3-api), [G3-JOB](records.md#g3-job), [G3-PROJ](records.md#g3-proj), [G3-REC](records.md#g3-rec), [G3-NATIVE](records.md#g3-native), [G3-ENGINE](records.md#g3-engine), [G3-RUNTIME](records.md#g3-runtime), [G3-CUT](records.md#g3-cut), [G3-RET2](records.md#g3-ret2), [G3-EXIT](records.md#g3-exit)
+
+## Phased roadmap
+
+The proposed [delivery roadmap](../roadmap/index.md) derives milestones from the reviewed task graph.

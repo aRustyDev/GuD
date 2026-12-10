@@ -75,3 +75,7 @@ Project evidence at the input revision: docs/microservices/stages/backward/{inde
 ## Task conversion
 
 The proposed [task graph](../../tasks/index.md) converts these stages into individually gated records; independent task-set review remains pending.
+
+## Phased roadmap
+
+The proposed [delivery roadmap](../../roadmap/index.md) derives milestones from the reviewed task graph.
