@@ -20,9 +20,9 @@
 
 **Acceptance and evidence:** Run portable deterministic Rust fixtures; attest native serving, distributed CLI, mount and CSI deferred with no deployment/binding. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
 
-**Before:** Inventory native fixture, ports, test process, pin/cache and credential scope; assign keeper, test resources, holds, scoped grants and rollback/readback owner.
+**Before:** Inventory portable Rust fixture inputs, toolchain and synthetic outputs; verify native serving, CLI distribution, mounts and CSI are absent, and assign a fixture verifier.
 
-**During:** stop on parity or isolation failure; reconcile incomplete transfer. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.
+**During:** Run the portable deterministic fixtures and stop on fixture mismatch or unexpected native deployment. Record fixture scope and output; cross-runtime parity is deferred until a native host exists.
 
 **After / keeper and handoff:** Hand off portable Rust fixture results and negative configuration evidence to G0-AUTH and G0-EXIT; native host, distributed CLI, mount and CSI remain absent. Stop only fixture processes and remove eligible fixture files; verify no deployment or binding. No native host is retained.
 
@@ -80,9 +80,9 @@
 
 **Acceptance and evidence:** Attest executor deferred, no service/binding/privilege; required unavailable evidence blocks publication. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
 
-**Before:** Inventory candidate, attempt, scope, credentials, hook policy and external effect; assign keeper, test resources, holds, scoped grants and rollback/readback owner.
+**Before:** Preflight that no executor deployment, binding, credential or ref privilege exists; inventory the authority policy and synthetic request, and assign a verifier for denial and absence.
 
-**During:** stop on timeout, trap, stale/ABA evidence or unauthorized callback; cancel attempt and reconcile effect. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.
+**During:** Observe refusal of publication requiring unavailable evidence and verify no ref advance. Fail on unexpected executor provisioning or privilege; record policy, command and authority outcome without creating or cancelling nonexistent attempts.
 
 **After / keeper and handoff:** Hand off required-hook denial and negative executor configuration evidence to G0-EXIT. No executor attempt, service, credential or ref privilege exists to retain or revoke; remove only disposable test request and independently verify absence of executor deployment/binding.
 
@@ -92,9 +92,9 @@
 
 **Acceptance and evidence:** Attest external consumer deferred with no service/binding/privilege; verify canonical outbox committed. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
 
-**Before:** Inventory outbox high-water, consumer ID, checkpoint, sink and scoped pin; assign keeper, test resources, holds, scoped grants and rollback/readback owner.
+**Before:** Preflight that no external consumer, sink, checkpoint or consumer binding exists; inventory the authority outbox and assign a verifier for absence and canonical event evidence.
 
-**During:** stop on gap or ambiguous effect; reconcile and checkpoint before ack. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.
+**During:** Verify the authority commits its canonical outbox event and that no downstream delivery occurs. Fail on unexpected consumer provisioning or delivery; do not checkpoint, acknowledge or drain a nonexistent consumer.
 
 **After / keeper and handoff:** Hand off authority-owned outbox evidence and negative consumer configuration to G0-EXIT. No consumer, checkpoint, acknowledgement or sink exists to drain or retain; independently verify no external consumer deployment/binding.
 
