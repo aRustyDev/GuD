@@ -8,7 +8,7 @@ API and scoped internal callbacks address one repository authority; first profil
 
 ## Ownership, fields and commit boundary
 
-Own frozen candidate, workspace, policy/evidence, head/generation, writer epoch, immutable commit registration, receipt, audit and ordered outbox. One transaction compares expected head/generation, current policy and evidence, key/fingerprint and epoch; atomically commits ref, receipt, audit and outbox. D1 alternative only if a failed zero-row CAS aborts all effects.
+Own frozen candidate, workspace, policy/evidence, head/generation, writer epoch, immutable commit registration, receipt, audit and ordered outbox. Each applicable output commit authoritatively records input commit IDs, code revision and pipeline run identity in the same publication transaction; provenance validity and optionality by operation remain to be specified. One transaction compares expected head/generation, current policy and evidence, key/fingerprint and epoch; atomically commits ref, receipt, audit and outbox. D1 alternative only if a failed zero-row CAS aborts all effects.
 
 ## Failure, retry and operation
 

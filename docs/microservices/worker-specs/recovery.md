@@ -8,7 +8,7 @@ Authorized operator schedules scoped GC, checkpoint, restore or mirror jobs; aut
 
 ## Ownership, fields and commit boundary
 
-Authority serializes GC eligibility/tombstone against pins, leases and holds. GC cannot resurrect keys across deletion; reconcile delete-before-ack. Restore into isolation and verify content closure, policies, receipts, audit/event position, schema and credentials. Fence or partition old writer before allocating new epoch.
+Authority serializes GC eligibility/tombstone against pins, leases and holds. GC cannot resurrect keys across deletion; reconcile delete-before-ack. Restore into isolation and verify content closure, policies, receipts, audit/event position, schema and credentials. For ordinary mirror advancement, retain the prior verified serving revision and report lag while an event precedes its bytes; verify the complete closure, then advance events in order before serving the new revision. Fence or partition old writer before allocating new epoch.
 
 ## Failure, retry and operation
 

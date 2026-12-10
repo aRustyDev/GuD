@@ -19,11 +19,11 @@ First slice: one tenant, repository and workspace, stage and independently verif
 | GUD-03–05 | [Authority](authority.md), [int-command](contracts.md#int-command) | [Repository](../../design/bdd/repository.feature); atomic receipt/ref/outbox and revert/reset distinction. |
 | GUD-06–09 | [Jobs](jobs.md), [int-evidence](contracts.md#int-evidence) | [Review](../../design/bdd/review.feature); candidate/base/policy/ABA race and forge outage. |
 | GUD-10–13 | [Native companions](native.md), [API](api.md), [int-pin](contracts.md#int-pin) | [Clients](../../design/bdd/clients.feature); pin expiry, auth and exact reads. |
-| GUD-15–17, 28 | [Adapters](adapters.md), [jobs](jobs.md), [int-stage](contracts.md#int-stage) | [Integrations](../../design/bdd/integrations.feature); retained native versions, closure and portable export. |
-| GUD-18–19, 22 | [Projection](projection.md), [int-event](contracts.md#int-event) | [Integrations](../../design/bdd/integrations.feature), [operations](../../design/bdd/operations.feature); gap, duplicate, authorization and replay. |
-| GUD-20–21 | [API](api.md), [int-delegation](contracts.md#int-delegation) | [Security](../../design/bdd/security.feature); policy revocation and bearer expiry. |
+| GUD-15–17, 28 | [Adapters](adapters.md), [jobs](jobs.md), [int-stage](contracts.md#int-stage) | [Integrations](../../design/bdd/integrations.feature); retained native versions, closure, import candidate registration and export from an existing authorized pin without candidate mutation. |
+| GUD-18–19, 22 | [Projection](projection.md), [jobs](jobs.md), [authority](authority.md), [int-event](contracts.md#int-event), [int-evidence](contracts.md#int-evidence) | [Integrations](../../design/bdd/integrations.feature), [operations](../../design/bdd/operations.feature); bounded precommit hook gating, authoritative lineage, gap, duplicate, authorization and replay. |
+| GUD-20–21 | [API](api.md), [int-delegation](contracts.md#int-delegation) | [Security](../../design/bdd/security.feature); policy revocation, bearer expiry and denial of raw/direct access to column-restricted objects; qualified filtering or deferral. |
 | GUD-23 | [Recovery](recovery.md), [int-gc](contracts.md#int-gc) | [Operations](../../design/bdd/operations.feature); tombstone fence and delete-before-ack. |
-| GUD-24–25 | [Recovery](recovery.md), [int-recovery](contracts.md#int-recovery) | [Operations](../../design/bdd/operations.feature); verified restore, position, writer fencing. |
+| GUD-24–25 | [Recovery](recovery.md), [int-recovery](contracts.md#int-recovery) | [Operations](../../design/bdd/operations.feature); verified restore, position, writer fencing and lagged mirror advancement after complete ordered closure. |
 | GUD-26–27 | [Native companions](native.md), [authority](authority.md) | [Operations](../../design/bdd/operations.feature); separate native/Workers conformance, readiness and telemetry. |
 
 ## Operator-controlled lifecycle

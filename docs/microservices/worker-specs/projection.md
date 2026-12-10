@@ -8,7 +8,7 @@ Relay consumes authority outbox; search clients and webhook targets are downstre
 
 ## Ownership, fields and commit boundary
 
-Authority owns canonical sequence/event; consumer owns derived index, delivery state and checkpoint. Deduplicate event IDs and reconcile ambiguous external effects; detect gap and retention loss and rebuild or escalate. Reauthorize search results, counts, facets and snippets.
+Authority owns canonical sequence/event; consumer owns derived index, delivery state and checkpoint. Lineage search and graph views are derived projections; authoritative input commit IDs, code revision and pipeline run belong to the output commit recorded by the repository authority. Deduplicate event IDs and reconcile ambiguous external effects; detect gap and retention loss and rebuild or escalate. Reauthorize search results, counts, facets and snippets.
 
 ## Failure, retry and operation
 
