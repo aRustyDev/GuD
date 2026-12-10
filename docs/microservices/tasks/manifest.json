@@ -211,7 +211,7 @@
           "contract": "int-command int-stage int-pin int-delegation",
           "dependencies": "G0-DIR, G0-DATA",
           "exit_evidence": "Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-column raw/cache/direct access; missing bytes are incident. Exercise the actual API \u2192 adapter int-stage round trip for both objects before verifying pinned reads.",
-          "cleanup": "handoff API endpoint, pins and evidence to jobs and stage gate; remove only synthetic caller/cache, preserve live bindings until retirement. Independently verify relevant existence, grants and access separately; record unobservable provider retention."
+          "cleanup": "Hand off actual API-to-adapter staging, pin and denial evidence to G0-EXIT. Remove disposable request data and eligible transient caches only; preserve the synthetic caller identity and required API bindings through G0-EXIT until G1-RET0 retires them with independent readback."
         },
         "prototype": {
           "composition": "HTTP Worker co-released with embedded private R2 adapter; optional facades gated.",
@@ -244,7 +244,7 @@
           "contract": "int-evidence int-stage int-delegation",
           "dependencies": "G0-API",
           "exit_evidence": "Attest executor deferred, no service/binding/privilege; required unavailable evidence blocks publication.",
-          "cleanup": "handoff bound success/failure evidence to authority; retain serving executor where required, revoke only synthetic attempt grants with readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention."
+          "cleanup": "Hand off required-hook denial and negative executor configuration evidence to G0-EXIT. No executor attempt, service, credential or ref privilege exists to retain or revoke; remove only disposable test request and independently verify absence of executor deployment/binding."
         },
         "prototype": {
           "composition": "PoC executor deferred; later bounded conditional executor, deployment host unknown.",
@@ -277,7 +277,7 @@
           "contract": "int-event int-pin",
           "dependencies": "G0-AUTH",
           "exit_evidence": "Attest external consumer deferred with no service/binding/privilege; verify canonical outbox committed.",
-          "cleanup": "handoff checkpoint and replay receipt to recovery; preserve live consumer until replacement catches up, retire only diagnostic sink with readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention."
+          "cleanup": "Hand off authority-owned outbox evidence and negative consumer configuration to G0-EXIT. No consumer, checkpoint, acknowledgement or sink exists to drain or retain; independently verify no external consumer deployment/binding."
         },
         "prototype": {
           "composition": "PoC outbox only; later conditional consumer, deployment host unknown.",
@@ -343,7 +343,7 @@
           "contract": "int-command int-pin int-stage",
           "dependencies": "G0-BOOT",
           "exit_evidence": "Run portable deterministic Rust fixtures; attest native serving, distributed CLI, mount and CSI deferred with no deployment/binding.",
-          "cleanup": "handoff profile evidence and fixture to integration gates; stop test processes, remove eligible caches and revoke test grants, keep admitted native host. Independently verify relevant existence, grants and access separately; record unobservable provider retention."
+          "cleanup": "Hand off portable Rust fixture results and negative configuration evidence to G0-AUTH and G0-EXIT; native host, distributed CLI, mount and CSI remain absent. Stop only fixture processes and remove eligible fixture files; verify no deployment or binding. No native host is retained."
         },
         "prototype": {
           "composition": "PoC portable Rust test fixtures only; later native process and ports separately qualified.",
@@ -375,7 +375,7 @@
       "worker": "svc-api",
       "stage": "poc",
       "depends_on": [],
-      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. GUD-27: demonstrate readiness/liveness, admission throttling, redacted traces/metrics, dependency failure, drain and recovery within preregistered stage limits.",
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. Set up and read back resource/binding and instrumentation configuration; application readiness, throttling, failure/drain and recovery measurements run only after serving roles exist at EXIT or its prerequisites.",
       "cleanup_before": "Inventory isolated account/state, provisioner, deployer, runtime, caller and verifier grants; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "record inventory and stop on missing self-service scope. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
       "cleanup_after": "handoff provisioned state, identities and resource IDs to dependent stage tasks; keep them live until stage EXIT and retirement tasks. Revoke only bootstrap-only credentials after handoff and independent grant readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
@@ -384,7 +384,9 @@
       "contracts": "int-command",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g0-boot",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G0-NATIVE",
@@ -396,13 +398,17 @@
       "acceptance": "Run portable deterministic Rust fixtures; attest native serving, distributed CLI, mount and CSI deferred with no deployment/binding.",
       "cleanup_before": "Inventory native fixture, ports, test process, pin/cache and credential scope; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "stop on parity or isolation failure; reconcile incomplete transfer. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
-      "cleanup_after": "handoff profile evidence and fixture to integration gates; stop test processes, remove eligible caches and revoke test grants, keep admitted native host. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
+      "cleanup_after": "Hand off portable Rust fixture results and negative configuration evidence to G0-AUTH and G0-EXIT; native host, distributed CLI, mount and CSI remain absent. Stop only fixture processes and remove eligible fixture files; verify no deployment or binding. No native host is retained.",
       "requirements": "GUD-10\u201313,15\u201317,26\u201327",
       "decisions": "D3 D5",
       "contracts": "int-command int-pin int-stage",
       "accountable_role": "open; assign companion-native owner",
       "record": "records.md#g0-native",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G0-AUTH",
@@ -420,7 +426,12 @@
       "contracts": "int-command int-evidence int-event int-recovery",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g0-auth",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G0-DIR",
@@ -438,7 +449,10 @@
       "contracts": "int-tenant",
       "accountable_role": "open; assign svc-directory owner",
       "record": "records.md#g0-dir",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G0-DATA",
@@ -456,7 +470,12 @@
       "contracts": "int-stage int-pin int-gc",
       "accountable_role": "open; assign companion-data owner",
       "record": "records.md#g0-data",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G0-API",
@@ -469,13 +488,17 @@
       "acceptance": "Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-column raw/cache/direct access; missing bytes are incident. Exercise the actual API \u2192 adapter int-stage round trip for both objects before verifying pinned reads.",
       "cleanup_before": "Inventory caller identity, pin leases, permitted routes, test caches and policy; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "stop on unauthorized/raw restricted access or expired-pin success; reconcile lost replies. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
-      "cleanup_after": "handoff API endpoint, pins and evidence to jobs and stage gate; remove only synthetic caller/cache, preserve live bindings until retirement. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
+      "cleanup_after": "Hand off actual API-to-adapter staging, pin and denial evidence to G0-EXIT. Remove disposable request data and eligible transient caches only; preserve the synthetic caller identity and required API bindings through G0-EXIT until G1-RET0 retires them with independent readback.",
       "requirements": "GUD-10\u201314,20\u201321",
       "decisions": "D6",
       "contracts": "int-command int-stage int-pin int-delegation",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g0-api",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G0-JOB",
@@ -487,13 +510,17 @@
       "acceptance": "Attest executor deferred, no service/binding/privilege; required unavailable evidence blocks publication.",
       "cleanup_before": "Inventory candidate, attempt, scope, credentials, hook policy and external effect; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "stop on timeout, trap, stale/ABA evidence or unauthorized callback; cancel attempt and reconcile effect. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
-      "cleanup_after": "handoff bound success/failure evidence to authority; retain serving executor where required, revoke only synthetic attempt grants with readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
+      "cleanup_after": "Hand off required-hook denial and negative executor configuration evidence to G0-EXIT. No executor attempt, service, credential or ref privilege exists to retain or revoke; remove only disposable test request and independently verify absence of executor deployment/binding.",
       "requirements": "GUD-06\u201309,19,28",
       "decisions": "D4",
       "contracts": "int-evidence int-stage int-delegation",
       "accountable_role": "open; assign svc-jobs owner",
       "record": "records.md#g0-job",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G0-PROJ",
@@ -505,13 +532,17 @@
       "acceptance": "Attest external consumer deferred with no service/binding/privilege; verify canonical outbox committed.",
       "cleanup_before": "Inventory outbox high-water, consumer ID, checkpoint, sink and scoped pin; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "stop on gap or ambiguous effect; reconcile and checkpoint before ack. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
-      "cleanup_after": "handoff checkpoint and replay receipt to recovery; preserve live consumer until replacement catches up, retire only diagnostic sink with readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
+      "cleanup_after": "Hand off authority-owned outbox evidence and negative consumer configuration to G0-EXIT. No consumer, checkpoint, acknowledgement or sink exists to drain or retain; independently verify no external consumer deployment/binding.",
       "requirements": "GUD-18\u201319,22",
       "decisions": "D2",
       "contracts": "int-event int-pin",
       "accountable_role": "open; assign svc-projection owner",
       "record": "records.md#g0-proj",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G0-REC",
@@ -530,7 +561,10 @@
       "contracts": "int-gc int-recovery int-event",
       "accountable_role": "open; assign svc-recovery owner",
       "record": "records.md#g0-rec",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G0-EXIT",
@@ -551,7 +585,11 @@
       "contracts": "int-command int-event",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g0-exit",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G1-BOOT",
@@ -560,7 +598,7 @@
       "depends_on": [
         "G0-EXIT"
       ],
-      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. GUD-27: demonstrate readiness/liveness, admission throttling, redacted traces/metrics, dependency failure, drain and recovery within preregistered stage limits.",
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. Set up and read back resource/binding and instrumentation configuration; application readiness, throttling, failure/drain and recovery measurements run only after serving roles exist at EXIT or its prerequisites.",
       "cleanup_before": "Inventory isolated account/state, provisioner, deployer, runtime, caller and verifier grants; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "record inventory and stop on missing self-service scope. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
       "cleanup_after": "handoff provisioned state, identities and resource IDs to dependent stage tasks; keep them live until stage EXIT and retirement tasks. Revoke only bootstrap-only credentials after handoff and independent grant readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
@@ -569,7 +607,9 @@
       "contracts": "int-command",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g1-boot",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G1-AUTH",
@@ -587,7 +627,12 @@
       "contracts": "int-command int-evidence int-event int-recovery",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g1-auth",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G1-DIR",
@@ -605,7 +650,10 @@
       "contracts": "int-tenant",
       "accountable_role": "open; assign svc-directory owner",
       "record": "records.md#g1-dir",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G1-DATA",
@@ -623,7 +671,12 @@
       "contracts": "int-stage int-pin int-gc",
       "accountable_role": "open; assign companion-data owner",
       "record": "records.md#g1-data",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G1-API",
@@ -642,7 +695,11 @@
       "contracts": "int-command int-stage int-pin int-delegation",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g1-api",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G1-JOB",
@@ -660,7 +717,11 @@
       "contracts": "int-evidence int-stage int-delegation",
       "accountable_role": "open; assign svc-jobs owner",
       "record": "records.md#g1-job",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G1-PROJ",
@@ -679,7 +740,11 @@
       "contracts": "int-event int-pin",
       "accountable_role": "open; assign svc-projection owner",
       "record": "records.md#g1-proj",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G1-REC",
@@ -698,7 +763,10 @@
       "contracts": "int-gc int-recovery int-event",
       "accountable_role": "open; assign svc-recovery owner",
       "record": "records.md#g1-rec",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G1-NATIVE",
@@ -717,7 +785,11 @@
       "contracts": "int-command int-pin int-stage",
       "accountable_role": "open; assign companion-native owner",
       "record": "records.md#g1-native",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G1-ASSURE",
@@ -737,7 +809,12 @@
       "contracts": "int-tenant int-command int-evidence int-event int-gc int-recovery",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g1-assure",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G1-RET0",
@@ -755,7 +832,10 @@
       "contracts": "int-tenant int-command",
       "accountable_role": "open; assign svc-directory owner",
       "record": "records.md#g1-ret0",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G1-EXIT",
@@ -773,7 +853,11 @@
       "contracts": "int-command int-event",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g1-exit",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-BOOT",
@@ -782,7 +866,7 @@
       "depends_on": [
         "G1-EXIT"
       ],
-      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. GUD-27: demonstrate readiness/liveness, admission throttling, redacted traces/metrics, dependency failure, drain and recovery within preregistered stage limits.",
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. Set up and read back resource/binding and instrumentation configuration; application readiness, throttling, failure/drain and recovery measurements run only after serving roles exist at EXIT or its prerequisites.",
       "cleanup_before": "Inventory isolated account/state, provisioner, deployer, runtime, caller and verifier grants; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "record inventory and stop on missing self-service scope. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
       "cleanup_after": "handoff provisioned state, identities and resource IDs to dependent stage tasks; keep them live until stage EXIT and retirement tasks. Revoke only bootstrap-only credentials after handoff and independent grant readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
@@ -791,7 +875,9 @@
       "contracts": "int-command",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g2-boot",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G2-AUTH",
@@ -809,7 +895,12 @@
       "contracts": "int-command int-evidence int-event int-recovery",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g2-auth",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G2-DIR",
@@ -827,7 +918,10 @@
       "contracts": "int-tenant",
       "accountable_role": "open; assign svc-directory owner",
       "record": "records.md#g2-dir",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-DATA",
@@ -845,7 +939,12 @@
       "contracts": "int-stage int-pin int-gc",
       "accountable_role": "open; assign companion-data owner",
       "record": "records.md#g2-data",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G2-API",
@@ -864,7 +963,11 @@
       "contracts": "int-command int-stage int-pin int-delegation",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g2-api",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G2-JOB",
@@ -883,7 +986,11 @@
       "contracts": "int-evidence int-stage int-delegation",
       "accountable_role": "open; assign svc-jobs owner",
       "record": "records.md#g2-job",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-PROJ",
@@ -902,7 +1009,11 @@
       "contracts": "int-event int-pin",
       "accountable_role": "open; assign svc-projection owner",
       "record": "records.md#g2-proj",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-REC",
@@ -921,7 +1032,10 @@
       "contracts": "int-gc int-recovery int-event",
       "accountable_role": "open; assign svc-recovery owner",
       "record": "records.md#g2-rec",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G2-NATIVE",
@@ -940,7 +1054,11 @@
       "contracts": "int-command int-pin int-stage",
       "accountable_role": "open; assign companion-native owner",
       "record": "records.md#g2-native",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G2-CORE",
@@ -960,7 +1078,13 @@
       "contracts": "int-command int-stage int-pin int-evidence int-event int-gc int-recovery",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g2-core",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-GRANT",
@@ -978,7 +1102,10 @@
       "contracts": "int-delegation int-pin",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g2-grant",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/clients.feature"
+      ]
     },
     {
       "id": "G2-FILTER",
@@ -996,7 +1123,10 @@
       "contracts": "int-pin int-delegation",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g2-filter",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/integrations.feature"
+      ]
     },
     {
       "id": "G2-S3",
@@ -1014,7 +1144,10 @@
       "contracts": "int-command int-stage int-pin int-delegation",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g2-s3",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-ICE",
@@ -1032,7 +1165,10 @@
       "contracts": "int-pin int-stage",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g2-ice",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-MOUNT",
@@ -1050,7 +1186,10 @@
       "contracts": "int-pin int-delegation",
       "accountable_role": "open; assign companion-native owner",
       "record": "records.md#g2-mount",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-CSI",
@@ -1068,7 +1207,10 @@
       "contracts": "int-pin int-delegation",
       "accountable_role": "open; assign companion-native owner",
       "record": "records.md#g2-csi",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G2-MIRROR",
@@ -1086,7 +1228,10 @@
       "contracts": "int-event int-recovery",
       "accountable_role": "open; assign svc-recovery owner",
       "record": "records.md#g2-mirror",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/integrations.feature"
+      ]
     },
     {
       "id": "G2-RET1",
@@ -1104,7 +1249,10 @@
       "contracts": "int-event int-gc int-recovery",
       "accountable_role": "open; assign svc-projection owner",
       "record": "records.md#g2-ret1",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/integrations.feature"
+      ]
     },
     {
       "id": "G2-EXIT",
@@ -1129,7 +1277,11 @@
       "contracts": "int-command int-event",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g2-exit",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G3-BOOT",
@@ -1138,7 +1290,7 @@
       "depends_on": [
         "G2-EXIT"
       ],
-      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. GUD-27: demonstrate readiness/liveness, admission throttling, redacted traces/metrics, dependency failure, drain and recovery within preregistered stage limits.",
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback. Set up and read back resource/binding and instrumentation configuration; application readiness, throttling, failure/drain and recovery measurements run only after serving roles exist at EXIT or its prerequisites.",
       "cleanup_before": "Inventory isolated account/state, provisioner, deployer, runtime, caller and verifier grants; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "record inventory and stop on missing self-service scope. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
       "cleanup_after": "handoff provisioned state, identities and resource IDs to dependent stage tasks; keep them live until stage EXIT and retirement tasks. Revoke only bootstrap-only credentials after handoff and independent grant readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
@@ -1147,7 +1299,9 @@
       "contracts": "int-command",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g3-boot",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G3-AUTH",
@@ -1165,7 +1319,12 @@
       "contracts": "int-command int-evidence int-event int-recovery",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g3-auth",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G3-DIR",
@@ -1183,7 +1342,10 @@
       "contracts": "int-tenant",
       "accountable_role": "open; assign svc-directory owner",
       "record": "records.md#g3-dir",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G3-DATA",
@@ -1201,7 +1363,12 @@
       "contracts": "int-stage int-pin int-gc",
       "accountable_role": "open; assign companion-data owner",
       "record": "records.md#g3-data",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G3-API",
@@ -1220,7 +1387,11 @@
       "contracts": "int-command int-stage int-pin int-delegation",
       "accountable_role": "open; assign svc-api owner",
       "record": "records.md#g3-api",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/security.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G3-JOB",
@@ -1239,7 +1410,11 @@
       "contracts": "int-evidence int-stage int-delegation",
       "accountable_role": "open; assign svc-jobs owner",
       "record": "records.md#g3-job",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/review.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G3-PROJ",
@@ -1258,7 +1433,11 @@
       "contracts": "int-event int-pin",
       "accountable_role": "open; assign svc-projection owner",
       "record": "records.md#g3-proj",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G3-REC",
@@ -1277,7 +1456,10 @@
       "contracts": "int-gc int-recovery int-event",
       "accountable_role": "open; assign svc-recovery owner",
       "record": "records.md#g3-rec",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G3-NATIVE",
@@ -1296,7 +1478,11 @@
       "contracts": "int-command int-pin int-stage",
       "accountable_role": "open; assign companion-native owner",
       "record": "records.md#g3-native",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/clients.feature",
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G3-ENGINE",
@@ -1316,7 +1502,10 @@
       "contracts": "int-stage int-pin",
       "accountable_role": "open; assign companion-data owner",
       "record": "records.md#g3-engine",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/integrations.feature",
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G3-RUNTIME",
@@ -1337,7 +1526,10 @@
       "contracts": "int-command int-stage int-pin",
       "accountable_role": "open; assign companion-native owner",
       "record": "records.md#g3-runtime",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/security.feature"
+      ]
     },
     {
       "id": "G3-CUT",
@@ -1356,7 +1548,10 @@
       "contracts": "int-event int-recovery",
       "accountable_role": "open; assign svc-recovery owner",
       "record": "records.md#g3-cut",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature"
+      ]
     },
     {
       "id": "G3-RET2",
@@ -1374,7 +1569,9 @@
       "contracts": "int-recovery int-event",
       "accountable_role": "open; assign svc-recovery owner",
       "record": "records.md#g3-ret2",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature"
+      ]
     },
     {
       "id": "G3-EXIT",
@@ -1392,7 +1589,11 @@
       "contracts": "int-command int-event",
       "accountable_role": "open; assign svc-authority owner",
       "record": "records.md#g3-exit",
-      "bdd": "docs/design/bdd/index.md"
+      "bdd": [
+        "docs/design/bdd/operations.feature",
+        "docs/design/bdd/repository.feature",
+        "docs/design/bdd/security.feature"
+      ]
     }
   ],
   "changed_paths": [

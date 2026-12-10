@@ -19,7 +19,7 @@ GUD-27 also applies to every BOOT and EXIT and G3-RUNTIME. D1 is covered by AUTH
 
 ## Graph and shared tasks
 
-The JSON manifest is the sole dependency authority. Links below navigate its 55 tasks; prerequisites are reproduced in each record for reading. G0/G1/G2/G3 mean PoC/Prototype/MVP/Production. Seven reviewed first exercises: G0-DATA int-stage, G0-REC int-gc, G1-JOB mediated int-delegation, G1-PROJ int-pin, G1-REC int-recovery and int-event, G1-NATIVE int-stage. Integrated gates require actual producers and consumers.
+The JSON manifest is the sole dependency authority. Links below navigate its 55 tasks; prerequisites are reproduced in each record for reading. G0/G1/G2/G3 mean PoC/Prototype/MVP/Production. Seven reviewed first exercises: G0-DATA local int-stage fixtures followed by the first integrated API → adapter int-stage round trip at G0-API and G0-EXIT; G0-REC int-gc, G1-JOB mediated int-delegation, G1-PROJ int-pin, G1-REC int-recovery and int-event, G1-NATIVE int-stage. Integrated gates require actual producers and consumers.
 
 ### G0
 
