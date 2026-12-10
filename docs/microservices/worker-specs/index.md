@@ -29,3 +29,7 @@ First slice: one tenant, repository and workspace, stage and independently verif
 ## Operator-controlled lifecycle
 
 For every future stage the operator owns separate account/tier assumptions, identity and IaC state. **Before:** verify documented self-service account access, control-plane scopes, resource availability, quotas, secret references, cleanup inventory and rollback plan. **During:** provision dependencies then scoped runtime bindings through supported IaC/API or documented manual self-service steps; read back grants, execute a synthetic smoke, record resource identities and pause if prerequisites fail. **After:** restore or rollback when appropriate, retire synthetic resources, revoke credentials, reconcile state and use an independent second observer to read back deletion. Empty local logs are not proof of provider-side disposal. Provider capabilities, permissions, limits and exact Terraform coverage remain unqualified. No Support ticket, quota exception, private preview, provider-only recovery or deletion is assumed; block or narrow the affected capability and continue an independently usable slice.
+
+## Phase 5 data governance
+
+See the [data-governance bundle](../data-governance/index.md) for synthetic flows, copy retention, permissions and stage lifecycle. It is proposed and awaits independent review.
