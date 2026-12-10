@@ -32,22 +32,29 @@ Revisit on contention, security isolation, workload measurements or evidence of 
 
 | Operating criterion | Short text for the HTML view | Full check, failure response and evidence |
 | --- | --- | --- |
-| Healthy <!-- seam:svc-api.healthy deployment.html --> | Serves traced requests. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
-| Ready <!-- seam:svc-api.ready deployment.html --> | Admit protected operations when identity, authority and required storage are available. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
+| Healthy <!-- seam:svc-api.healthy deployment.html blueprint-publish.html blueprint-read.html --> | Serves traced requests. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
+| Ready <!-- seam:svc-api.ready deployment.html blueprint-publish.html blueprint-read.html --> | Admit protected operations when identity, authority and required storage are available. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
+
+### <a id="svc-directory"></a>svc-directory: Tenant directory
+
+| Operating criterion | Short text for the HTML view | Full check, failure response and evidence |
+| --- | --- | --- |
+| Healthy <!-- seam:svc-directory.healthy deployment.html --> | Reservation and reconciliation progress are observable. | Proposed heartbeat and stalled-reservation alerts; thresholds and evidence unknown. |
+| Ready <!-- seam:svc-directory.ready deployment.html --> | Accept tenant changes only when directory state and repository initialization are available. | Pause or reconcile incomplete reservations on dependency failure; protocol and evidence unknown. |
 
 ### <a id="svc-authority"></a>svc-authority: Repository authority
 
 | Operating criterion | Short text for the HTML view | Full check, failure response and evidence |
 | --- | --- | --- |
-| Healthy <!-- seam:svc-authority.healthy deployment.html --> | Transaction and event sequence progress are observable. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
-| Ready <!-- seam:svc-authority.ready deployment.html --> | Admit writes only with compatible metadata and valid writer epoch. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
+| Healthy <!-- seam:svc-authority.healthy deployment.html blueprint-publish.html blueprint-read.html blueprint-review.html blueprint-recover.html --> | Transaction and event sequence progress are observable. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
+| Ready <!-- seam:svc-authority.ready deployment.html blueprint-publish.html blueprint-read.html blueprint-review.html blueprint-recover.html --> | Admit writes only with compatible metadata and valid writer epoch. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
 
 ### <a id="svc-jobs"></a>svc-jobs: Jobs and integrations
 
 | Operating criterion | Short text for the HTML view | Full check, failure response and evidence |
 | --- | --- | --- |
-| Healthy <!-- seam:svc-jobs.healthy deployment.html --> | Heartbeat advances even while polling is paused. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
-| Ready <!-- seam:svc-jobs.ready deployment.html --> | Poll only with credentials and required dependencies; resume on recovery. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
+| Healthy <!-- seam:svc-jobs.healthy deployment.html blueprint-review.html --> | Heartbeat advances even while polling is paused. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
+| Ready <!-- seam:svc-jobs.ready deployment.html blueprint-review.html --> | Poll only with credentials and required dependencies; resume on recovery. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
 
 ### <a id="svc-projection"></a>svc-projection: Projection and delivery
 
@@ -60,8 +67,8 @@ Revisit on contention, security isolation, workload measurements or evidence of 
 
 | Operating criterion | Short text for the HTML view | Full check, failure response and evidence |
 | --- | --- | --- |
-| Healthy <!-- seam:svc-recovery.healthy deployment.html --> | Verified checkpoint, lag and job heartbeat are observable. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
-| Ready <!-- seam:svc-recovery.ready deployment.html --> | Publish restored state after verification; admit writes only after fencing. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
+| Healthy <!-- seam:svc-recovery.healthy deployment.html blueprint-recover.html --> | Verified checkpoint, lag and job heartbeat are observable. | Proposed signal; threshold and evidence unknown. Alert on stalled progress. |
+| Ready <!-- seam:svc-recovery.ready deployment.html blueprint-recover.html --> | Publish restored state after verification; admit writes only after fencing. | Proposed admission; pause or reject when prerequisites fail, resume after validation. |
 
 ## Contracts and write ownership
 
