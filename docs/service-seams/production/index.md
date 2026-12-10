@@ -131,3 +131,7 @@ Operator owns self-service account, identity and IaC state. **Before:** verify a
 ## Phase 4 specifications
 
 See the [Worker and companion specification bundle](../../microservices/worker-specs/index.md) for proposed contracts and flows.
+
+## Phase 4 review reconciliation
+
+Restricted-column principals cannot receive raw objects or direct credentials; qualified filtering or deferral is required. Required bounded precommit hooks gate authority publication. Output commits authoritatively record applicable lineage; search lineage is derived. Import registers verified candidates; export reads an existing authorized pin without candidate writes. A mirror serves its prior verified revision and reports lag until event closure is present and ordered advancement completes. See [Worker specifications](../../microservices/worker-specs/index.md).
