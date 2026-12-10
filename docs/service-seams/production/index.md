@@ -7,7 +7,7 @@
 
 ## Phase 3 reconciliation
 
-This revision applies the [comparison and ownership ledger](comparison-ledger.md) to Phase 2 analysis of candidate `a8b07cfc997adc50a4974d10c3191b3d5724f75c`. All deployment, provider selection and lifecycle mechanisms remain proposed; independent review and qualification are pending.
+This revision applies the [comparison and ownership ledger](comparison-ledger.md) to Phase 2 analysis of candidate `a8b07cfc997adc50a4974d10c3191b3d5724f75c`. All deployment, provider selection and lifecycle mechanisms remain proposed; the independent Phase 3 design review passed at `188f78e0953e921878da32518c1ad6232757acea` (phase-03-review-02); implementation and provider qualification remain open.
 
 ## Decision and forces
 
