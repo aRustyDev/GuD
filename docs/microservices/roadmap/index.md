@@ -41,3 +41,7 @@ For each stage, specify the operator, deployer, runtime identities, application 
 - **Production.** Restore into the fresh candidate in isolation, verify schema and access compatibility, exercise cutover and reverse handoff, and route writes only after the old writer is fenced. Qualify the native alternative with its own database, storage and client evidence.
 
 For every stage, inventory resources and holds before execution. During execution, read back grants and bindings and record scoped receipts. Afterward, close admission, fence and drain, reconcile jobs and outbox position, abort incomplete multipart transfers, respect holds, revoke credentials and reconcile IaC state. Have the verifier check configuration, data existence and access denial separately, then verify the verifier's revocation through a separate observer. Keep residual provider retention and external copies on the ledger. A capability that depends on Support, unavailable self-service, special quotas, private enablement or provider-only recovery or disposal stays gated while the independently usable stage proceeds. [R2 authentication and scopes](https://developers.cloudflare.com/r2/api/tokens/) · [R2 bucket teardown](https://developers.cloudflare.com/r2/buckets/delete-buckets/)
+
+## Decision records
+
+The proposed [architecture decision records](../adr/index.md) preserve the original D1–D7 sources and identify qualification and ownership gaps.
