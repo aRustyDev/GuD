@@ -1,5 +1,7 @@
 > **Captured draft: unverified proposal, not runtime evidence.** See [provenance](../../../design/provenance.json) and the [seam inventory](../../../service-seams/production/index.md).
 
+> **Phase 3 reconciliation:** This captured draft is historical. The [revised seam inventory](../../../service-seams/production/index.md) and [comparison ledger](../../../service-seams/production/comparison-ledger.md) take precedence; the tenant saga, GC fence, atomic receipt/outbox and recovery gates remain proposals.
+
 # gud target architecture
 
 <a id="app-gud"></a>

@@ -5,6 +5,10 @@
 
 [Deployment](deployment.html) · [Boundaries](boundaries.html) · [Blocks](blocks.html) · [Publish](blueprint-publish.html) · [Pinned read](blueprint-read.html) · [Review](blueprint-review.html) · [Recovery](blueprint-recover.html)
 
+## Phase 3 reconciliation
+
+This revision applies the [comparison and ownership ledger](comparison-ledger.md) to Phase 2 analysis of candidate `a8b07cfc997adc50a4974d10c3191b3d5724f75c`. All deployment, provider selection and lifecycle mechanisms remain proposed; independent review and qualification are pending.
+
 ## Decision and forces
 
 Keep repository control, policy, workspace, refs and transactional audit/outbox in one repository-scoped authority; place API and initial storage adapter in the same Worker release, with a SQLite Durable Object per repository and private R2. Jobs, projections and recovery are logical future services, independently deployable only after contracts and operational needs are proven. One deployable plus its stateful authority is the first slice. Native and provider wire profiles are gated. **Unknown:** production workloads, writer inventory, trust principals, schemas, quotas, durable replay and scaling; validate before release.
@@ -66,12 +70,12 @@ All schemas, authentication principals, limits and transport details are unknown
 | ID | Crossing and failure behavior |
 | --- | --- |
 | <a id="int-command"></a>int-command | Client/API → authority: authenticated HTTPS then internal command; expected head, generation, policy version, idempotency key and request digest. Reject stale, unauthorized or changed-body retries. Schema unknown. |
-| <a id="int-stage"></a>int-stage | API/jobs → adapter/private R2: scoped staging and integrity verification; retain provisional objects for cleanup if commit fails. No distributed transaction. Schema and credential principal unknown. |
+| <a id="int-stage"></a>int-stage | API/jobs → adapter/private R2: scoped staging, independent digest and closure verification after immutable create or multipart completion; ETag alone is insufficient. Retain provisional objects for cleanup if commit fails. No distributed transaction. Schema and credential principal unknown. |
 | <a id="int-pin"></a>int-pin | Client → API → authority/adapter: authorized immutable pin and exact content; expiry denies or requires explicit renewal, never follows head. Missing data is incident. Schema unknown. |
-| <a id="int-evidence"></a>int-evidence | Forge/check job → authority: authenticated evidence binds candidate, generation and policy version, including ABA; failure pauses publication. Schema and trust principal unknown. |
-| <a id="int-event"></a>int-event | Authority outbox → projection/delivery: ordered event IDs and checkpoints; duplicates and gaps reconciled; channel, settlement and principal unknown. |
+| <a id="int-evidence"></a>int-evidence | Forge/check job → authority: re-fetched authenticated evidence binds exact candidate, base, generation and current policy version, including ABA; failure pauses publication. Schema and trust principal unknown. |
+| <a id="int-event"></a>int-event | Authority outbox → projection/delivery: ordered event IDs and checkpoints; duplicates and ambiguous effects deduplicated or reconciled; gaps and retention loss detected; channel, settlement and principal unknown. |
 | <a id="int-recovery"></a>int-recovery | Recovery → authority/store: verified closure, checkpoint and receipt/event position, fenced writer epoch; no promotion when fencing uncertain. Protocol and fence implementation unknown. |
-| <a id="int-tenant"></a>int-tenant | Tenant directory → repository bootstrap: reserve stable identity and reconcile create/rename/retry; no cross-DO atomicity. Compensation and principal unknown. |
+| <a id="int-tenant"></a>int-tenant | Tenant directory → repository bootstrap: reserve a name and stable identity, idempotently initialize the repository, then activate or reconcile; rename reserves and activates the new mapping before retiring the old. No cross-DO atomicity. Compensation, lease and principal remain open. |
 
 | Data or action | Trigger, writer and transaction / unresolved principal |
 | --- | --- |
@@ -82,7 +86,7 @@ All schemas, authentication principals, limits and transport details are unknown
 | Event publication | Relay publishes committed outbox event; channel and publisher principal unknown. |
 | Derived index/delivery checkpoint | Projection consumer writes its own index/checkpoint, handles duplicates and gaps; principal unknown. |
 | Delivery settlement | Consumer acknowledges only after successful derived write; broker and acknowledgement principal unknown. |
-| GC tombstone and delete | Authority fences tombstoned objects from new references; scoped GC job deletes only after rechecking leases/holds and fence. Principal unknown. |
+| GC tombstone and delete | Authority serializes eligibility and tombstone with pins, leases and holds, forbids key resurrection across physical deletion, and reconciles delete-before-ack; scoped GC job rechecks fence. Principal unknown. |
 | Restore receipt and event position | Recovery verifies data closure, receipt and event position together before authority exposes restored state; credentials and atomicity details unknown. |
 
 ## Feature and operation coverage
@@ -107,8 +111,12 @@ Every row is a proposed target, not evidence of implementation. Stage S1 is the 
 
 One tenant, Worker + SQLite Durable Object + private R2: create repository and workspace; stage and verify two objects; publish one head transaction; pin and read across concurrent head change. Exercise competing writers, lost reply with same key/body, changed-body conflict, precommit failure, policy denial and abandoned staging cleanup. Two-table native/Workers conformance is separate and gated.
 
-Operator owns self-service account, identity and IaC state. **Before:** verify account access, scoped identities, quotas, bootstrap and cleanup inventory. **During:** provision scoped bindings with readback, smoke-test and record synthetic resource identities; pause on unavailable capabilities. **After:** verify restore or rollback, revoke test credentials, retire synthetic resources, read back deletion and reconcile IaC state. No Support or quota exception is assumed. Restore receipt and event position must be consistent; recovery does not silently overwrite current state.
+Operator owns self-service account, identity and IaC state. **Before:** verify account access, scoped identities, quotas, bootstrap and cleanup inventory. **During:** provision scoped bindings with readback, smoke-test and record synthetic resource identities; pause on unavailable capabilities. **After:** verify restore or rollback, revoke test credentials, retire synthetic resources, reconcile IaC state and have an independent second observer read back deletion. Provider-side disposal is not proven by empty local logs. No Support or quota exception is assumed. Restore receipt and event position must be consistent; recovery does not silently overwrite current state.
 
 ## Sources and outstanding evidence
 
 [Captured features](../../design/features.md), [specification](../../design/spec.md), [scenarios](../../design/bdd/index.md), [decisions](../../design/decisions.md). [R2 consistency](https://developers.cloudflare.com/r2/reference/consistency/), [presigned URL behavior](https://developers.cloudflare.com/r2/api/s3/presigned-urls/), [lakeFS merge](https://docs.lakefs.io/understand/how/merge.html), [branch protection](https://docs.lakefs.io/guides/protect-branches/). Claims here about future behavior are proposals; provider limits, enablement, quotas, exact identities, transaction and fencing guarantees require current documentation and experiments. Do not infer wire compatibility from comparative sources.
+
+## Revision-bound analysis
+
+[Phase 3 comparison, ownership and qualification ledger](comparison-ledger.md) records Cloudflare and native alternatives, tenant saga, operation controls, support independence and unresolved gates. The two-object first slice does not establish multi-table conformance. Existing captured architecture is historical proposed material; this inventory and ledger govern the revised proposal.
