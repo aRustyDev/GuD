@@ -1,0 +1,1352 @@
+{
+  "status": "in_progress",
+  "baseline": "9f606ba658abd8d625a745663566241ca212e22f",
+  "phases": [
+    {
+      "id": 1,
+      "status": "complete",
+      "attempt_id": "20261209-gud-01-write-01",
+      "input_revision": "0b790c11e3d95a60415ab787b5e2cec232e473a0",
+      "output_revision": "a8b07cfc997adc50a4974d10c3191b3d5724f75c"
+    },
+    {
+      "id": 2,
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "status": "complete",
+      "attempt_id": "20261209-gud-03-write-02",
+      "input_revision": "367ca12ae444560199957ba966fbdd995dd96643",
+      "output_revision": "188f78e0953e921878da32518c1ad6232757acea",
+      "review": {
+        "reviewer": "gpt-6.2-astra 20261209-gud-03-review-02",
+        "verdict": "accepted",
+        "revision": "188f78e0953e921878da32518c1ad6232757acea"
+      }
+    },
+    {
+      "id": 4,
+      "status": "complete",
+      "attempt_id": "20261209-gud-04-write-03",
+      "input_revision": "6f978c5ce3b9530123d6e893546df2d2014683c7",
+      "output_revision": "9788b71a267aee908d92e067bf62c5f7a3acabb3",
+      "review": {
+        "reviewer": "gpt-6.2-astra 20261209-gud-04-review-03",
+        "verdict": "accepted",
+        "revision": "9788b71a267aee908d92e067bf62c5f7a3acabb3"
+      }
+    },
+    {
+      "id": 5,
+      "status": "complete",
+      "attempt_id": "20261209-gud-05-write-01",
+      "input_revision": "9788b71a267aee908d92e067bf62c5f7a3acabb3",
+      "output_revision": "bf040ccfbedc85a6a4e558e7f63e863568b966ec"
+    },
+    {
+      "id": 6,
+      "status": "complete",
+      "attempt_id": "20261209-gud-06-write-01",
+      "input_revision": "bf040ccfbedc85a6a4e558e7f63e863568b966ec",
+      "output_revision": "868c658f9a0b05b9a6b51dcf47348fad36a263e7"
+    },
+    {
+      "id": 7,
+      "status": "complete",
+      "attempt_id": "20261209-gud-07-write-02",
+      "input_revision": "9443e5031a090a19afbf3301f9576546d5f8719b",
+      "output_revision": "784e9258784d52c05b72096677d1b8af271db425",
+      "review": {
+        "reviewer": "gpt-6.2-astra 20261209-gud-07-review-02",
+        "verdict": "accepted",
+        "revision": "784e9258784d52c05b72096677d1b8af271db425"
+      }
+    },
+    {
+      "id": 8,
+      "status": "complete",
+      "attempt_id": "20261209-gud-08-write-02",
+      "input_revision": "7350a4d279edf7bc504b6facc1fcce767a1f2504",
+      "output_revision": "8b77e00b6cb4332a485bbae4a52d4cb0b512ac0f",
+      "review": {
+        "reviewer": "gpt-6.2-astra 20261209-gud-08-review-02",
+        "verdict": "accepted",
+        "revision": "8b77e00b6cb4332a485bbae4a52d4cb0b512ac0f"
+      }
+    },
+    {
+      "id": 9,
+      "status": "complete",
+      "attempt_id": "20261209-gud-09-write-01",
+      "input_revision": "8b77e00b6cb4332a485bbae4a52d4cb0b512ac0f",
+      "output_revision": "9f606ba658abd8d625a745663566241ca212e22f"
+    },
+    {
+      "id": 10,
+      "status": "running"
+    },
+    {
+      "id": 11,
+      "status": "pending"
+    },
+    {
+      "id": 12,
+      "status": "pending"
+    },
+    {
+      "id": 13,
+      "status": "pending"
+    }
+  ],
+  "workers": [
+    {
+      "id": "svc-directory",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Initialize one stable repository ID on retry under embedded singleton; reconcile reservation.",
+          "contract": "int-tenant",
+          "dependencies": "G0-AUTH",
+          "exit_evidence": "Initialize one stable repository ID on retry under embedded singleton; reconcile reservation.",
+          "cleanup": "Reconcile reservations and mappings; retain audit and stable-ID receipts."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Demonstrate reserve/init/activate, crash retry, expiry and reserve-before-retire rename.",
+          "contract": "int-tenant",
+          "dependencies": "G1-AUTH",
+          "exit_evidence": "Demonstrate reserve/init/activate, crash retry, expiry and reserve-before-retire rename.",
+          "cleanup": "Reconcile reservations and mappings; retain audit and stable-ID receipts."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Demonstrate tenant isolation and scoped repair of incomplete saga.",
+          "contract": "int-tenant",
+          "dependencies": "G2-AUTH",
+          "exit_evidence": "Demonstrate tenant isolation and scoped repair of incomplete saga.",
+          "cleanup": "Reconcile reservations and mappings; retain audit and stable-ID receipts."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Verify capacity, isolation and recovery before changing placement.",
+          "contract": "int-tenant",
+          "dependencies": "G3-AUTH",
+          "exit_evidence": "Verify capacity, isolation and recovery before changing placement.",
+          "cleanup": "Reconcile reservations and mappings; retain audit and stable-ID receipts."
+        }
+      }
+    },
+    {
+      "id": "svc-authority",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Commit ref, receipt, audit, applicable lineage and outbox atomically; stale generation, lost reply, conflicting fingerprint and rollback leave no partial effect.",
+          "contract": "int-command int-evidence int-event int-recovery",
+          "dependencies": "G0-NATIVE",
+          "exit_evidence": "Commit ref, receipt, audit, applicable lineage and outbox atomically; stale generation, lost reply, conflicting fingerprint and rollback leave no partial effect.",
+          "cleanup": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Exercise branch/tag protections, history, revert and protected reset distinct from disaster restore, with current candidate evidence.",
+          "contract": "int-command int-evidence int-event int-recovery",
+          "dependencies": "G1-BOOT",
+          "exit_evidence": "Exercise branch/tag protections, history, revert and protected reset distinct from disaster restore, with current candidate evidence.",
+          "cleanup": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Verify reviewed publication, current policy, required checks and applicable attested input commits, code revision and run identity.",
+          "contract": "int-command int-evidence int-event int-recovery",
+          "dependencies": "G2-BOOT",
+          "exit_evidence": "Verify reviewed publication, current policy, required checks and applicable attested input commits, code revision and run identity.",
+          "cleanup": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Rehearse compatible migration of refs, generations, receipts, policy, pins, holds and sequence with one fenced writer.",
+          "contract": "int-command int-evidence int-event int-recovery",
+          "dependencies": "G3-BOOT",
+          "exit_evidence": "Rehearse compatible migration of refs, generations, receipts, policy, pins, holds and sequence with one fenced writer.",
+          "cleanup": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds."
+        }
+      }
+    },
+    {
+      "id": "companion-data",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Embedded Worker adapter verifies two staged objects and immutable closure independently under leases.",
+          "contract": "int-stage int-pin int-gc",
+          "dependencies": "G0-AUTH",
+          "exit_evidence": "Embedded Worker adapter verifies two staged objects and immutable closure independently under leases.",
+          "cleanup": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Exercise multipart resume/abort, slow reader and incomplete closure.",
+          "contract": "int-stage int-pin int-gc",
+          "dependencies": "G1-AUTH",
+          "exit_evidence": "Exercise multipart resume/abort, slow reader and incomplete closure.",
+          "cleanup": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Qualify selected native/provider versions or materialization; import registers candidate, export reads existing authorized pin and writes no candidate/ref.",
+          "contract": "int-stage int-pin int-gc",
+          "dependencies": "G2-AUTH",
+          "exit_evidence": "Qualify selected native/provider versions or materialization; import registers candidate, export reads existing authorized pin and writes no candidate/ref.",
+          "cleanup": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Prove independent-reader two-table behavior for each admitted profile and provider/engine-specific storage.",
+          "contract": "int-stage int-pin int-gc",
+          "dependencies": "G3-AUTH",
+          "exit_evidence": "Prove independent-reader two-table behavior for each admitted profile and provider/engine-specific storage.",
+          "cleanup": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds."
+        }
+      }
+    },
+    {
+      "id": "svc-api",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-column raw/cache/direct access; missing bytes are incident.",
+          "contract": "int-command int-stage int-pin int-delegation",
+          "dependencies": "G0-DIR, G0-DATA",
+          "exit_evidence": "Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-column raw/cache/direct access; missing bytes are incident.",
+          "cleanup": "Remove test pins, caches, credentials and configuration; independently check revocation."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Version requests/errors and verify streaming cancellation and current authorization.",
+          "contract": "int-command int-stage int-pin int-delegation",
+          "dependencies": "G1-DIR, G1-DATA",
+          "exit_evidence": "Version requests/errors and verify streaming cancellation and current authorization.",
+          "cleanup": "Remove test pins, caches, credentials and configuration; independently check revocation."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Qualify selected SDK/HTTP; direct grants, filtering, S3 and Iceberg have separate gates.",
+          "contract": "int-command int-stage int-pin int-delegation",
+          "dependencies": "G2-DIR, G2-DATA",
+          "exit_evidence": "Qualify selected SDK/HTTP; direct grants, filtering, S3 and Iceberg have separate gates.",
+          "cleanup": "Remove test pins, caches, credentials and configuration; independently check revocation."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Verify admitted profiles and version skew; placement changes require evidence and preserve authority.",
+          "contract": "int-command int-stage int-pin int-delegation",
+          "dependencies": "G3-DIR, G3-DATA",
+          "exit_evidence": "Verify admitted profiles and version skew; placement changes require evidence and preserve authority.",
+          "cleanup": "Remove test pins, caches, credentials and configuration; independently check revocation."
+        }
+      }
+    },
+    {
+      "id": "svc-jobs",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Attest executor deferred, no service/binding/privilege; required unavailable evidence blocks publication.",
+          "contract": "int-evidence int-stage int-delegation",
+          "dependencies": "G0-API",
+          "exit_evidence": "Attest executor deferred, no service/binding/privilege; required unavailable evidence blocks publication.",
+          "cleanup": "Cancel attempts and settle or reconcile external effects before revoking grants."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Bounded isolated hook uses mediated candidate-scoped delegation without provider credentials or ref privilege; demonstrate timeout, trap, cancellation and stale evidence denial.",
+          "contract": "int-evidence int-stage int-delegation",
+          "dependencies": "G1-API",
+          "exit_evidence": "Bounded isolated hook uses mediated candidate-scoped delegation without provider credentials or ref privilege; demonstrate timeout, trap, cancellation and stale evidence denial.",
+          "cleanup": "Cancel attempts and settle or reconcile external effects before revoking grants."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Qualify selected diff, merge, forge and import/export jobs; re-fetch source and bind exact candidate/base/generation/policy.",
+          "contract": "int-evidence int-stage int-delegation",
+          "dependencies": "G2-API, G2-DATA",
+          "exit_evidence": "Qualify selected diff, merge, forge and import/export jobs; re-fetch source and bind exact candidate/base/generation/policy.",
+          "cleanup": "Cancel attempts and settle or reconcile external effects before revoking grants."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Qualify each admitted job under load, outage, retry and replay.",
+          "contract": "int-evidence int-stage int-delegation",
+          "dependencies": "G3-API, G3-DATA",
+          "exit_evidence": "Qualify each admitted job under load, outage, retry and replay.",
+          "cleanup": "Cancel attempts and settle or reconcile external effects before revoking grants."
+        }
+      }
+    },
+    {
+      "id": "svc-projection",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Attest external consumer deferred with no service/binding/privilege; verify canonical outbox committed.",
+          "contract": "int-event int-pin",
+          "dependencies": "G0-AUTH",
+          "exit_evidence": "Attest external consumer deferred with no service/binding/privilege; verify canonical outbox committed.",
+          "cleanup": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Isolated consumer checkpoints, detects duplicate/gap, reconciles ambiguous effects and reauthorizes protected pins.",
+          "contract": "int-event int-pin",
+          "dependencies": "G1-API, G1-AUTH",
+          "exit_evidence": "Isolated consumer checkpoints, detects duplicate/gap, reconciles ambiguous effects and reauthorizes protected pins.",
+          "cleanup": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Prove durable replay, current authorization for results/counts/facets/previews, and sink outcome/checkpoint before acknowledgement.",
+          "contract": "int-event int-pin",
+          "dependencies": "G2-API, G2-AUTH",
+          "exit_evidence": "Prove durable replay, current authorization for results/counts/facets/previews, and sink outcome/checkpoint before acknowledgement.",
+          "cleanup": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Exercise retention-loss recovery and rebuild per admitted sink; optional transport never owns sequence.",
+          "contract": "int-event int-pin",
+          "dependencies": "G3-API, G3-AUTH",
+          "exit_evidence": "Exercise retention-loss recovery and rebuild per admitted sink; optional transport never owns sequence.",
+          "cleanup": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink."
+        }
+      }
+    },
+    {
+      "id": "svc-recovery",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Embedded cleanup removes eligible staged data only after lease and hold checks.",
+          "contract": "int-gc int-recovery int-event",
+          "dependencies": "G0-API, G0-DATA",
+          "exit_evidence": "Embedded cleanup removes eligible staged data only after lease and hold checks.",
+          "cleanup": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Exercise tombstone, new hold/pin, delete-before-ack and isolated restore closure/event position.",
+          "contract": "int-gc int-recovery int-event",
+          "dependencies": "G1-PROJ, G1-DATA",
+          "exit_evidence": "Exercise tombstone, new hold/pin, delete-before-ack and isolated restore closure/event position.",
+          "cleanup": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Operate qualified guarded GC and isolated restore; read-only mirror has separate gate.",
+          "contract": "int-gc int-recovery int-event",
+          "dependencies": "G2-PROJ, G2-DATA",
+          "exit_evidence": "Operate qualified guarded GC and isolated restore; read-only mirror has separate gate.",
+          "cleanup": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Measure GC/recovery limits and test writer fence, new epoch and reverse handoff; uncertain fence pauses writes.",
+          "contract": "int-gc int-recovery int-event",
+          "dependencies": "G3-PROJ, G3-DATA",
+          "exit_evidence": "Measure GC/recovery limits and test writer fence, new epoch and reverse handoff; uncertain fence pauses writes.",
+          "cleanup": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal."
+        }
+      }
+    },
+    {
+      "id": "companion-native",
+      "stages": {
+        "poc": {
+          "composition": "Embedded or deferred where specified; Run portable deterministic Rust fixtures; attest native serving, distributed CLI, mount and CSI deferred with no deployment/binding.",
+          "contract": "int-command int-pin int-stage",
+          "dependencies": "G0-BOOT",
+          "exit_evidence": "Run portable deterministic Rust fixtures; attest native serving, distributed CLI, mount and CSI deferred with no deployment/binding.",
+          "cleanup": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration."
+        },
+        "prototype": {
+          "composition": "Embedded or deferred where specified; Qualify first CLI/SDK path and native transaction and staging fixtures separately.",
+          "contract": "int-command int-pin int-stage",
+          "dependencies": "G1-DATA, G1-API",
+          "exit_evidence": "Qualify first CLI/SDK path and native transaction and staging fixtures separately.",
+          "cleanup": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration."
+        },
+        "mvp": {
+          "composition": "Embedded or deferred where specified; Qualify selected native service/client profiles; mount and CSI remain separate gates.",
+          "contract": "int-command int-pin int-stage",
+          "dependencies": "G2-API, G2-DATA",
+          "exit_evidence": "Qualify selected native service/client profiles; mount and CSI remain separate gates.",
+          "cleanup": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration."
+        },
+        "production": {
+          "composition": "Embedded or deferred where specified; Prove native\u2013Workers parity per admitted profile; runtime compares paired workloads.",
+          "contract": "int-command int-pin int-stage",
+          "dependencies": "G3-API, G3-DATA",
+          "exit_evidence": "Prove native\u2013Workers parity per admitted profile; runtime compares paired workloads.",
+          "cleanup": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration."
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "G0-BOOT",
+      "worker": "svc-api",
+      "stage": "poc",
+      "depends_on": [],
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback.",
+      "cleanup_before": "Inventory G0-BOOT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-BOOT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g0-boot"
+    },
+    {
+      "id": "G0-NATIVE",
+      "worker": "companion-native",
+      "stage": "poc",
+      "depends_on": [
+        "G0-BOOT"
+      ],
+      "acceptance": "Run portable deterministic Rust fixtures; attest native serving, distributed CLI, mount and CSI deferred with no deployment/binding.",
+      "cleanup_before": "Inventory G0-NATIVE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-NATIVE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201313,15\u201317,26\u201327",
+      "decisions": "D3 D5",
+      "contracts": "int-command int-pin int-stage",
+      "accountable_role": "open; assign companion-native owner",
+      "record": "records.md#g0-native"
+    },
+    {
+      "id": "G0-AUTH",
+      "worker": "svc-authority",
+      "stage": "poc",
+      "depends_on": [
+        "G0-NATIVE"
+      ],
+      "acceptance": "Commit ref, receipt, audit, applicable lineage and outbox atomically; stale generation, lost reply, conflicting fingerprint and rollback leave no partial effect.",
+      "cleanup_before": "Inventory G0-AUTH resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-AUTH created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02\u201305,09,19,22",
+      "decisions": "D1 D2",
+      "contracts": "int-command int-evidence int-event int-recovery",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g0-auth"
+    },
+    {
+      "id": "G0-DIR",
+      "worker": "svc-directory",
+      "stage": "poc",
+      "depends_on": [
+        "G0-AUTH"
+      ],
+      "acceptance": "Initialize one stable repository ID on retry under embedded singleton; reconcile reservation.",
+      "cleanup_before": "Inventory G0-DIR resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-DIR created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile reservations and mappings; retain audit and stable-ID receipts. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-01",
+      "decisions": "D1 D2",
+      "contracts": "int-tenant",
+      "accountable_role": "open; assign svc-directory owner",
+      "record": "records.md#g0-dir"
+    },
+    {
+      "id": "G0-DATA",
+      "worker": "companion-data",
+      "stage": "poc",
+      "depends_on": [
+        "G0-AUTH"
+      ],
+      "acceptance": "Embedded Worker adapter verifies two staged objects and immutable closure independently under leases.",
+      "cleanup_before": "Inventory G0-DATA resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-DATA created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02,14\u201317,28",
+      "decisions": "D1 D3",
+      "contracts": "int-stage int-pin int-gc",
+      "accountable_role": "open; assign companion-data owner",
+      "record": "records.md#g0-data"
+    },
+    {
+      "id": "G0-API",
+      "worker": "svc-api",
+      "stage": "poc",
+      "depends_on": [
+        "G0-DIR",
+        "G0-DATA"
+      ],
+      "acceptance": "Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-column raw/cache/direct access; missing bytes are incident.",
+      "cleanup_before": "Inventory G0-API resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-API created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches, credentials and configuration; independently check revocation. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201314,20\u201321",
+      "decisions": "D6",
+      "contracts": "int-command int-stage int-pin int-delegation",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g0-api"
+    },
+    {
+      "id": "G0-JOB",
+      "worker": "svc-jobs",
+      "stage": "poc",
+      "depends_on": [
+        "G0-API"
+      ],
+      "acceptance": "Attest executor deferred, no service/binding/privilege; required unavailable evidence blocks publication.",
+      "cleanup_before": "Inventory G0-JOB resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-JOB created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Cancel attempts and settle or reconcile external effects before revoking grants. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-06\u201309,19,28",
+      "decisions": "D4",
+      "contracts": "int-evidence int-stage int-delegation",
+      "accountable_role": "open; assign svc-jobs owner",
+      "record": "records.md#g0-job"
+    },
+    {
+      "id": "G0-PROJ",
+      "worker": "svc-projection",
+      "stage": "poc",
+      "depends_on": [
+        "G0-AUTH"
+      ],
+      "acceptance": "Attest external consumer deferred with no service/binding/privilege; verify canonical outbox committed.",
+      "cleanup_before": "Inventory G0-PROJ resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-PROJ created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-18\u201319,22",
+      "decisions": "D2",
+      "contracts": "int-event int-pin",
+      "accountable_role": "open; assign svc-projection owner",
+      "record": "records.md#g0-proj"
+    },
+    {
+      "id": "G0-REC",
+      "worker": "svc-recovery",
+      "stage": "poc",
+      "depends_on": [
+        "G0-API",
+        "G0-DATA"
+      ],
+      "acceptance": "Embedded cleanup removes eligible staged data only after lease and hold checks.",
+      "cleanup_before": "Inventory G0-REC resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-REC created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-23\u201325",
+      "decisions": "D7",
+      "contracts": "int-gc int-recovery int-event",
+      "accountable_role": "open; assign svc-recovery owner",
+      "record": "records.md#g0-rec"
+    },
+    {
+      "id": "G0-EXIT",
+      "worker": "svc-authority",
+      "stage": "poc",
+      "depends_on": [
+        "G0-API",
+        "G0-JOB",
+        "G0-PROJ",
+        "G0-REC"
+      ],
+      "acceptance": "Verify all stage prerequisites and exact revision/environment acceptance receipts, usable self-service path, denied cases and cleanup records; preserve pending gates.",
+      "cleanup_before": "Inventory G0-EXIT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G0-EXIT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g0-exit"
+    },
+    {
+      "id": "G1-BOOT",
+      "worker": "svc-api",
+      "stage": "prototype",
+      "depends_on": [
+        "G0-EXIT"
+      ],
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback.",
+      "cleanup_before": "Inventory G1-BOOT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-BOOT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g1-boot"
+    },
+    {
+      "id": "G1-AUTH",
+      "worker": "svc-authority",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-BOOT"
+      ],
+      "acceptance": "Exercise branch/tag protections, history, revert and protected reset distinct from disaster restore, with current candidate evidence.",
+      "cleanup_before": "Inventory G1-AUTH resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-AUTH created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02\u201305,09,19,22",
+      "decisions": "D1 D2",
+      "contracts": "int-command int-evidence int-event int-recovery",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g1-auth"
+    },
+    {
+      "id": "G1-DIR",
+      "worker": "svc-directory",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-AUTH"
+      ],
+      "acceptance": "Demonstrate reserve/init/activate, crash retry, expiry and reserve-before-retire rename.",
+      "cleanup_before": "Inventory G1-DIR resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-DIR created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile reservations and mappings; retain audit and stable-ID receipts. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-01",
+      "decisions": "D1 D2",
+      "contracts": "int-tenant",
+      "accountable_role": "open; assign svc-directory owner",
+      "record": "records.md#g1-dir"
+    },
+    {
+      "id": "G1-DATA",
+      "worker": "companion-data",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-AUTH"
+      ],
+      "acceptance": "Exercise multipart resume/abort, slow reader and incomplete closure.",
+      "cleanup_before": "Inventory G1-DATA resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-DATA created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02,14\u201317,28",
+      "decisions": "D1 D3",
+      "contracts": "int-stage int-pin int-gc",
+      "accountable_role": "open; assign companion-data owner",
+      "record": "records.md#g1-data"
+    },
+    {
+      "id": "G1-API",
+      "worker": "svc-api",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-DIR",
+        "G1-DATA"
+      ],
+      "acceptance": "Version requests/errors and verify streaming cancellation and current authorization.",
+      "cleanup_before": "Inventory G1-API resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-API created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches, credentials and configuration; independently check revocation. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201314,20\u201321",
+      "decisions": "D6",
+      "contracts": "int-command int-stage int-pin int-delegation",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g1-api"
+    },
+    {
+      "id": "G1-JOB",
+      "worker": "svc-jobs",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-API"
+      ],
+      "acceptance": "Bounded isolated hook uses mediated candidate-scoped delegation without provider credentials or ref privilege; demonstrate timeout, trap, cancellation and stale evidence denial.",
+      "cleanup_before": "Inventory G1-JOB resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-JOB created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Cancel attempts and settle or reconcile external effects before revoking grants. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-06\u201309,19,28",
+      "decisions": "D4",
+      "contracts": "int-evidence int-stage int-delegation",
+      "accountable_role": "open; assign svc-jobs owner",
+      "record": "records.md#g1-job"
+    },
+    {
+      "id": "G1-PROJ",
+      "worker": "svc-projection",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-API",
+        "G1-AUTH"
+      ],
+      "acceptance": "Isolated consumer checkpoints, detects duplicate/gap, reconciles ambiguous effects and reauthorizes protected pins.",
+      "cleanup_before": "Inventory G1-PROJ resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-PROJ created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-18\u201319,22",
+      "decisions": "D2",
+      "contracts": "int-event int-pin",
+      "accountable_role": "open; assign svc-projection owner",
+      "record": "records.md#g1-proj"
+    },
+    {
+      "id": "G1-REC",
+      "worker": "svc-recovery",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-PROJ",
+        "G1-DATA"
+      ],
+      "acceptance": "Exercise tombstone, new hold/pin, delete-before-ack and isolated restore closure/event position.",
+      "cleanup_before": "Inventory G1-REC resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-REC created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-23\u201325",
+      "decisions": "D7",
+      "contracts": "int-gc int-recovery int-event",
+      "accountable_role": "open; assign svc-recovery owner",
+      "record": "records.md#g1-rec"
+    },
+    {
+      "id": "G1-NATIVE",
+      "worker": "companion-native",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-DATA",
+        "G1-API"
+      ],
+      "acceptance": "Qualify first CLI/SDK path and native transaction and staging fixtures separately.",
+      "cleanup_before": "Inventory G1-NATIVE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-NATIVE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201313,15\u201317,26\u201327",
+      "decisions": "D3 D5",
+      "contracts": "int-command int-pin int-stage",
+      "accountable_role": "open; assign companion-native owner",
+      "record": "records.md#g1-native"
+    },
+    {
+      "id": "G1-ASSURE",
+      "worker": "svc-authority",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-JOB",
+        "G1-REC",
+        "G1-NATIVE"
+      ],
+      "acceptance": "Use actual producers and consumers to verify hook denial, saga, duplicate/gap, deletion race and isolated restore across G1 roles.",
+      "cleanup_before": "Inventory G1-ASSURE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-ASSURE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g1-assure"
+    },
+    {
+      "id": "G1-RET0",
+      "worker": "svc-directory",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-ASSURE"
+      ],
+      "acceptance": "After saga and client acceptance retire PoC singleton and synthetic caller identity, expire grants, preserve sanitized evidence and verify eligible data removal.",
+      "cleanup_before": "Inventory G1-RET0 resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-RET0 created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-directory owner",
+      "record": "records.md#g1-ret0"
+    },
+    {
+      "id": "G1-EXIT",
+      "worker": "svc-authority",
+      "stage": "prototype",
+      "depends_on": [
+        "G1-RET0"
+      ],
+      "acceptance": "Verify all stage prerequisites and exact revision/environment acceptance receipts, usable self-service path, denied cases and cleanup records; preserve pending gates.",
+      "cleanup_before": "Inventory G1-EXIT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G1-EXIT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g1-exit"
+    },
+    {
+      "id": "G2-BOOT",
+      "worker": "svc-api",
+      "stage": "mvp",
+      "depends_on": [
+        "G1-EXIT"
+      ],
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback.",
+      "cleanup_before": "Inventory G2-BOOT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-BOOT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g2-boot"
+    },
+    {
+      "id": "G2-AUTH",
+      "worker": "svc-authority",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-BOOT"
+      ],
+      "acceptance": "Verify reviewed publication, current policy, required checks and applicable attested input commits, code revision and run identity.",
+      "cleanup_before": "Inventory G2-AUTH resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-AUTH created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02\u201305,09,19,22",
+      "decisions": "D1 D2",
+      "contracts": "int-command int-evidence int-event int-recovery",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g2-auth"
+    },
+    {
+      "id": "G2-DIR",
+      "worker": "svc-directory",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-AUTH"
+      ],
+      "acceptance": "Demonstrate tenant isolation and scoped repair of incomplete saga.",
+      "cleanup_before": "Inventory G2-DIR resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-DIR created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile reservations and mappings; retain audit and stable-ID receipts. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-01",
+      "decisions": "D1 D2",
+      "contracts": "int-tenant",
+      "accountable_role": "open; assign svc-directory owner",
+      "record": "records.md#g2-dir"
+    },
+    {
+      "id": "G2-DATA",
+      "worker": "companion-data",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-AUTH"
+      ],
+      "acceptance": "Qualify selected native/provider versions or materialization; import registers candidate, export reads existing authorized pin and writes no candidate/ref.",
+      "cleanup_before": "Inventory G2-DATA resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-DATA created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02,14\u201317,28",
+      "decisions": "D1 D3",
+      "contracts": "int-stage int-pin int-gc",
+      "accountable_role": "open; assign companion-data owner",
+      "record": "records.md#g2-data"
+    },
+    {
+      "id": "G2-API",
+      "worker": "svc-api",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-DIR",
+        "G2-DATA"
+      ],
+      "acceptance": "Qualify selected SDK/HTTP; direct grants, filtering, S3 and Iceberg have separate gates.",
+      "cleanup_before": "Inventory G2-API resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-API created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches, credentials and configuration; independently check revocation. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201314,20\u201321",
+      "decisions": "D6",
+      "contracts": "int-command int-stage int-pin int-delegation",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g2-api"
+    },
+    {
+      "id": "G2-JOB",
+      "worker": "svc-jobs",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-API",
+        "G2-DATA"
+      ],
+      "acceptance": "Qualify selected diff, merge, forge and import/export jobs; re-fetch source and bind exact candidate/base/generation/policy.",
+      "cleanup_before": "Inventory G2-JOB resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-JOB created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Cancel attempts and settle or reconcile external effects before revoking grants. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-06\u201309,19,28",
+      "decisions": "D4",
+      "contracts": "int-evidence int-stage int-delegation",
+      "accountable_role": "open; assign svc-jobs owner",
+      "record": "records.md#g2-job"
+    },
+    {
+      "id": "G2-PROJ",
+      "worker": "svc-projection",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-API",
+        "G2-AUTH"
+      ],
+      "acceptance": "Prove durable replay, current authorization for results/counts/facets/previews, and sink outcome/checkpoint before acknowledgement.",
+      "cleanup_before": "Inventory G2-PROJ resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-PROJ created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-18\u201319,22",
+      "decisions": "D2",
+      "contracts": "int-event int-pin",
+      "accountable_role": "open; assign svc-projection owner",
+      "record": "records.md#g2-proj"
+    },
+    {
+      "id": "G2-REC",
+      "worker": "svc-recovery",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-PROJ",
+        "G2-DATA"
+      ],
+      "acceptance": "Operate qualified guarded GC and isolated restore; read-only mirror has separate gate.",
+      "cleanup_before": "Inventory G2-REC resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-REC created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-23\u201325",
+      "decisions": "D7",
+      "contracts": "int-gc int-recovery int-event",
+      "accountable_role": "open; assign svc-recovery owner",
+      "record": "records.md#g2-rec"
+    },
+    {
+      "id": "G2-NATIVE",
+      "worker": "companion-native",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-API",
+        "G2-DATA"
+      ],
+      "acceptance": "Qualify selected native service/client profiles; mount and CSI remain separate gates.",
+      "cleanup_before": "Inventory G2-NATIVE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-NATIVE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201313,15\u201317,26\u201327",
+      "decisions": "D3 D5",
+      "contracts": "int-command int-pin int-stage",
+      "accountable_role": "open; assign companion-native owner",
+      "record": "records.md#g2-native"
+    },
+    {
+      "id": "G2-CORE",
+      "worker": "svc-authority",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-JOB",
+        "G2-REC",
+        "G2-NATIVE"
+      ],
+      "acceptance": "Use actual G2 callers/jobs to verify reviewed publication, restricted access, immutable pins, import/export, replay and isolated restore.",
+      "cleanup_before": "Inventory G2-CORE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-CORE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g2-core"
+    },
+    {
+      "id": "G2-GRANT",
+      "worker": "svc-api",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "Qualify each caller/credential/adapter scope, object/action/revision, expiry, issuance audit and wrong-scope denial; direct raw grants forbidden for restricted columns. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "cleanup_before": "Inventory G2-GRANT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-GRANT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g2-grant"
+    },
+    {
+      "id": "G2-FILTER",
+      "worker": "svc-api",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "Demonstrate qualified filtering before release and register output as governed copy; raw/direct access stays denied. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "cleanup_before": "Inventory G2-FILTER resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-FILTER created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g2-filter"
+    },
+    {
+      "id": "G2-S3",
+      "worker": "svc-api",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "Qualify only declared SigV4 operation subset with allowed/denied and pin behavior. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "cleanup_before": "Inventory G2-S3 resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-S3 created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g2-s3"
+    },
+    {
+      "id": "G2-ICE",
+      "worker": "svc-api",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "Qualify only declared catalog and engine operations with pinned visibility. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "cleanup_before": "Inventory G2-ICE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-ICE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g2-ice"
+    },
+    {
+      "id": "G2-MOUNT",
+      "worker": "companion-native",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "Qualify selected mount platform, pinned cache behavior, revocation and recovery. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "cleanup_before": "Inventory G2-MOUNT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-MOUNT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign companion-native owner",
+      "record": "records.md#g2-mount"
+    },
+    {
+      "id": "G2-CSI",
+      "worker": "companion-native",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "Qualify selected CSI platform, credential rotation, pin/cache and node recovery independently. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "cleanup_before": "Inventory G2-CSI resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-CSI created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign companion-native owner",
+      "record": "records.md#g2-csi"
+    },
+    {
+      "id": "G2-MIRROR",
+      "worker": "svc-recovery",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "Use two independent stores; event before bytes serves prior verified authorized position with lag until contiguous closure; read-only mirror grants no writer authority. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "cleanup_before": "Inventory G2-MIRROR resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-MIRROR created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-recovery owner",
+      "record": "records.md#g2-mirror"
+    },
+    {
+      "id": "G2-RET1",
+      "worker": "svc-projection",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-CORE"
+      ],
+      "acceptance": "After replacement checkpoint replay and settlement, retire Prototype executor, relay/polling, issuer/grants, isolated restore namespace and eligible copies; retain holds.",
+      "cleanup_before": "Inventory G2-RET1 resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-RET1 created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-projection owner",
+      "record": "records.md#g2-ret1"
+    },
+    {
+      "id": "G2-EXIT",
+      "worker": "svc-authority",
+      "stage": "mvp",
+      "depends_on": [
+        "G2-RET1",
+        "G2-GRANT",
+        "G2-FILTER",
+        "G2-S3",
+        "G2-ICE",
+        "G2-MOUNT",
+        "G2-CSI",
+        "G2-MIRROR"
+      ],
+      "acceptance": "Verify all stage prerequisites and exact revision/environment acceptance receipts, usable self-service path, denied cases and cleanup records; preserve pending gates.",
+      "cleanup_before": "Inventory G2-EXIT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G2-EXIT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g2-exit"
+    },
+    {
+      "id": "G3-BOOT",
+      "worker": "svc-api",
+      "stage": "production",
+      "depends_on": [
+        "G2-EXIT"
+      ],
+      "acceptance": "Verify account/tier, isolated state, documented self-service grants and separate actors; provision identity, private storage, authority, Worker/bindings and only stage-specific dependencies in order. Record inventory and readback.",
+      "cleanup_before": "Inventory G3-BOOT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-BOOT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g3-boot"
+    },
+    {
+      "id": "G3-AUTH",
+      "worker": "svc-authority",
+      "stage": "production",
+      "depends_on": [
+        "G3-BOOT"
+      ],
+      "acceptance": "Rehearse compatible migration of refs, generations, receipts, policy, pins, holds and sequence with one fenced writer.",
+      "cleanup_before": "Inventory G3-AUTH resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-AUTH created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile partial authority changes and preserve receipts, audit, outbox and holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02\u201305,09,19,22",
+      "decisions": "D1 D2",
+      "contracts": "int-command int-evidence int-event int-recovery",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g3-auth"
+    },
+    {
+      "id": "G3-DIR",
+      "worker": "svc-directory",
+      "stage": "production",
+      "depends_on": [
+        "G3-AUTH"
+      ],
+      "acceptance": "Verify capacity, isolation and recovery before changing placement.",
+      "cleanup_before": "Inventory G3-DIR resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-DIR created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile reservations and mappings; retain audit and stable-ID receipts. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-01",
+      "decisions": "D1 D2",
+      "contracts": "int-tenant",
+      "accountable_role": "open; assign svc-directory owner",
+      "record": "records.md#g3-dir"
+    },
+    {
+      "id": "G3-DATA",
+      "worker": "companion-data",
+      "stage": "production",
+      "depends_on": [
+        "G3-AUTH"
+      ],
+      "acceptance": "Prove independent-reader two-table behavior for each admitted profile and provider/engine-specific storage.",
+      "cleanup_before": "Inventory G3-DATA resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-DATA created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Track upload IDs, abort multipart and reconcile fenced eligible orphans while preserving holds. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-02,14\u201317,28",
+      "decisions": "D1 D3",
+      "contracts": "int-stage int-pin int-gc",
+      "accountable_role": "open; assign companion-data owner",
+      "record": "records.md#g3-data"
+    },
+    {
+      "id": "G3-API",
+      "worker": "svc-api",
+      "stage": "production",
+      "depends_on": [
+        "G3-DIR",
+        "G3-DATA"
+      ],
+      "acceptance": "Verify admitted profiles and version skew; placement changes require evidence and preserve authority.",
+      "cleanup_before": "Inventory G3-API resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-API created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches, credentials and configuration; independently check revocation. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201314,20\u201321",
+      "decisions": "D6",
+      "contracts": "int-command int-stage int-pin int-delegation",
+      "accountable_role": "open; assign svc-api owner",
+      "record": "records.md#g3-api"
+    },
+    {
+      "id": "G3-JOB",
+      "worker": "svc-jobs",
+      "stage": "production",
+      "depends_on": [
+        "G3-API",
+        "G3-DATA"
+      ],
+      "acceptance": "Qualify each admitted job under load, outage, retry and replay.",
+      "cleanup_before": "Inventory G3-JOB resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-JOB created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Cancel attempts and settle or reconcile external effects before revoking grants. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-06\u201309,19,28",
+      "decisions": "D4",
+      "contracts": "int-evidence int-stage int-delegation",
+      "accountable_role": "open; assign svc-jobs owner",
+      "record": "records.md#g3-job"
+    },
+    {
+      "id": "G3-PROJ",
+      "worker": "svc-projection",
+      "stage": "production",
+      "depends_on": [
+        "G3-API",
+        "G3-AUTH"
+      ],
+      "acceptance": "Exercise retention-loss recovery and rebuild per admitted sink; optional transport never owns sequence.",
+      "cleanup_before": "Inventory G3-PROJ resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-PROJ created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Record high-water and drain or demonstrate replay; reconcile ambiguous effects and retire test sink. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-18\u201319,22",
+      "decisions": "D2",
+      "contracts": "int-event int-pin",
+      "accountable_role": "open; assign svc-projection owner",
+      "record": "records.md#g3-proj"
+    },
+    {
+      "id": "G3-REC",
+      "worker": "svc-recovery",
+      "stage": "production",
+      "depends_on": [
+        "G3-PROJ",
+        "G3-DATA"
+      ],
+      "acceptance": "Measure GC/recovery limits and test writer fence, new epoch and reverse handoff; uncertain fence pauses writes.",
+      "cleanup_before": "Inventory G3-REC resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-REC created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Preserve holds and verified checkpoints, reconcile delete receipts and independently verify eligible removal. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-23\u201325",
+      "decisions": "D7",
+      "contracts": "int-gc int-recovery int-event",
+      "accountable_role": "open; assign svc-recovery owner",
+      "record": "records.md#g3-rec"
+    },
+    {
+      "id": "G3-NATIVE",
+      "worker": "companion-native",
+      "stage": "production",
+      "depends_on": [
+        "G3-API",
+        "G3-DATA"
+      ],
+      "acceptance": "Prove native\u2013Workers parity per admitted profile; runtime compares paired workloads.",
+      "cleanup_before": "Inventory G3-NATIVE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-NATIVE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Remove test pins, caches and credentials, preserve sanitized fixture and revoke test configuration. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-10\u201313,15\u201317,26\u201327",
+      "decisions": "D3 D5",
+      "contracts": "int-command int-pin int-stage",
+      "accountable_role": "open; assign companion-native owner",
+      "record": "records.md#g3-native"
+    },
+    {
+      "id": "G3-ENGINE",
+      "worker": "companion-data",
+      "stage": "production",
+      "depends_on": [
+        "G3-DATA",
+        "G3-API",
+        "G3-NATIVE"
+      ],
+      "acceptance": "Demonstrate independent-reader two-table evidence and provider/engine-specific behavior for each admitted table profile.",
+      "cleanup_before": "Inventory G3-ENGINE resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-ENGINE created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign companion-data owner",
+      "record": "records.md#g3-engine"
+    },
+    {
+      "id": "G3-RUNTIME",
+      "worker": "companion-native",
+      "stage": "production",
+      "depends_on": [
+        "G3-JOB",
+        "G3-PROJ",
+        "G3-REC",
+        "G3-NATIVE"
+      ],
+      "acceptance": "Run version-pinned paired tests of admitted roles with correctness/security vetoes, preregistered budgets and scoped measurements; all Wasm Rust.",
+      "cleanup_before": "Inventory G3-RUNTIME resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-RUNTIME created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign companion-native owner",
+      "record": "records.md#g3-runtime"
+    },
+    {
+      "id": "G3-CUT",
+      "worker": "svc-recovery",
+      "stage": "production",
+      "depends_on": [
+        "G3-ENGINE",
+        "G3-RUNTIME"
+      ],
+      "acceptance": "Exercise isolated two-store closure, metadata, receipts/audit/event high-water and old-writer fence before new epoch; verify reverse handoff after admissions.",
+      "cleanup_before": "Inventory G3-CUT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-CUT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-recovery owner",
+      "record": "records.md#g3-cut"
+    },
+    {
+      "id": "G3-RET2",
+      "worker": "svc-recovery",
+      "stage": "production",
+      "depends_on": [
+        "G3-CUT"
+      ],
+      "acceptance": "After verified cutover and reverse-handoff obligations, retire temporary adapters, migration routes and old-writer credentials; preserve held and external copies.",
+      "cleanup_before": "Inventory G3-RET2 resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-RET2 created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "See linked canonical stage and prerequisite role tasks",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-recovery owner",
+      "record": "records.md#g3-ret2"
+    },
+    {
+      "id": "G3-EXIT",
+      "worker": "svc-authority",
+      "stage": "production",
+      "depends_on": [
+        "G3-RET2"
+      ],
+      "acceptance": "Verify all stage prerequisites and exact revision/environment acceptance receipts, usable self-service path, denied cases and cleanup records; preserve pending gates.",
+      "cleanup_before": "Inventory G3-EXIT resources, leases/holds, scoped grants, prior state, rollback and expected cleanup receipt; assign owner and independent verifier.",
+      "cleanup_during": "Track G3-EXIT created identities, copies and attempts; stop on lost authorization, verification or fencing; record exact revision, environment, configuration and fixture.",
+      "cleanup_after": "Reconcile receipts and external effects, preserve holds, retire eligible temporary grants/resources and independently verify existence and denial separately. Revoke temporary grants, reconcile IaC and independently read back resource existence and permission separately; record unobservable retention.",
+      "requirements": "GUD-27",
+      "decisions": "D1\u2013D7 as applicable",
+      "contracts": "See linked canonical contracts and prerequisite role tasks",
+      "accountable_role": "open; assign svc-authority owner",
+      "record": "records.md#g3-exit"
+    }
+  ],
+  "changed_paths": [
+    "docs/microservices/tasks/index.md",
+    "docs/microservices/tasks/records.md",
+    "docs/microservices/tasks/manifest.json"
+  ],
+  "support_dependencies": [
+    {
+      "id": "self-service-capability",
+      "status": "deferred",
+      "evidence": "Account-specific permissions, quotas, recovery and disposal are unqualified.",
+      "disposition": "Narrow, replace or hold affected capability; preserve an independently usable slice without Support."
+    }
+  ]
+}

@@ -71,3 +71,7 @@ Project evidence at the input revision: docs/microservices/stages/backward/{inde
 | GUD-26–27 | Portable Rust fixtures first, native ports and clients qualified separately; no Worker smoke proves native or wire compatibility. |
 
 [D1–D7](../../../design/decisions.md) remain provisional: commit identity and native retention; single authority transaction; declared adapter capabilities; forge evidence; portable Rust; pinned authorization; and single-writer verified mirror. Each carries the evidence and gates above; no stage silently accepts an unresolved decision. All Wasm is Rust, no Support-dependent path is assumed, and stage operators own bootstrap, rollback and independent readback.
+
+## Task conversion
+
+The proposed [task graph](../../tasks/index.md) converts these stages into individually gated records; independent task-set review remains pending.
