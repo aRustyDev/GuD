@@ -33,3 +33,7 @@ For every future stage the operator owns separate account/tier assumptions, iden
 ## Phase 5 data governance
 
 See the [data-governance bundle](../data-governance/index.md) for synthetic flows, copy retention, permissions and stage lifecycle. It is proposed and awaits independent review.
+
+## Phase 6 runtime analysis
+
+See the [runtime comparison and qualification plan](../runtime-analysis/index.md); all results are hypotheses pending independent review and experiments.
