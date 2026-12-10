@@ -1,0 +1,89 @@
+{
+  "captured_utc": "2026-12-10T03:46:38.834812+00:00",
+  "files": [
+    {
+      "snapshot": "draft-design/prd.md",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/prd.md",
+      "sha256": "7d486654a7b1cf2395b18dd709e44399744a9b52cb7045911f60a18b0ed0946b",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/index.md",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/index.md",
+      "sha256": "aa1d487902204a908558e53230cb3dbc39f8d15837b963c47f18826062ba8eba",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/spec.md",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/spec.md",
+      "sha256": "d9b3e9faa0b66d62a9b65589213f95694627f09adab63c6d0e101fb285556d5e",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/features.md",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/features.md",
+      "sha256": "bc49a3014da759dc54d3e504aa7c356477452184ebd27ce2e353ea66c919e843",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/decisions.md",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/decisions.md",
+      "sha256": "2d3cd5f47523e10c41202240f6195e89375ed664bea589ceb6b7973bfbbb08c2",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/bdd/security.feature",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/bdd/security.feature",
+      "sha256": "b1c21a40e5af5f563ae5973ee0048f1392541722e0b5a06046d56fee504594be",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/bdd/clients.feature",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/bdd/clients.feature",
+      "sha256": "288f0e1c801d9d33e5893f75161084f2094871ea7c16c2686104b98dbc6d6f3a",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/bdd/review.feature",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/bdd/review.feature",
+      "sha256": "508dec2928fb59068d0268d5fada72130bd191ad737808fe403a1335a440b812",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/bdd/index.md",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/bdd/index.md",
+      "sha256": "484b7f7fc93fa064ce901eaf15aab24faf2cc80a6786cdd37e8cb40e35b5ca37",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/bdd/operations.feature",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/bdd/operations.feature",
+      "sha256": "f80421064e02f6dff6cf142992bdbf82892edd4a8c6d07bfd13a888c5380a46b",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/bdd/integrations.feature",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/bdd/integrations.feature",
+      "sha256": "a09a19285de486f2499b6ed3b75f9dffc901fc47dd9025d9673d08380542c38f",
+      "private": false
+    },
+    {
+      "snapshot": "draft-design/bdd/repository.feature",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/design/bdd/repository.feature",
+      "sha256": "ca2fac725b71c0414e2d7fb8baa6036f2b7c084d585a526797ca36f320e9c481",
+      "private": false
+    },
+    {
+      "snapshot": "draft-architecture/bundle.json",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/microservices/architecture/greenfield/bundle.json",
+      "sha256": "5938c0272d4fe24c10ec6c3d41d4a154c6ccfc9b9377b4c6a612fb0da9b17ae3",
+      "private": false
+    },
+    {
+      "snapshot": "draft-architecture/index.md",
+      "source": "/Users/asmith/repos/arustydev/gud/docs/microservices/architecture/greenfield/index.md",
+      "sha256": "b636c21b78d31403deebebd6e15dcd746f6246677b0aa36f320284d835aa1c94",
+      "private": false
+    }
+  ]
+}
