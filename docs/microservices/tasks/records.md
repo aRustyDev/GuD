@@ -66,7 +66,7 @@
 
 **Stage / accountable owner:** poc; svc-api (owner open). **Prerequisites:** G0-DIR, G0-DATA. **Requirements:** GUD-10–14,20–21. **Decisions:** D6. **Contracts:** int-command int-stage int-pin int-delegation. [Feature inventory](../../design/features.md) · [Decisions](../../design/decisions.md) · BDD: [clients](../../design/bdd/clients.feature) · [security](../../design/bdd/security.feature) · [repository](../../design/bdd/repository.feature).
 
-**Acceptance and evidence:** Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-column raw/cache/direct access; missing bytes are incident. Exercise the actual API → adapter int-stage round trip for both objects before verifying pinned reads. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
+**Acceptance and evidence:** Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-row or column raw/cache/preview/direct access; missing bytes are incident. Exercise the actual API → adapter int-stage round trip for both objects before verifying pinned reads. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
 
 **Before:** Inventory caller identity, pin leases, permitted routes, test caches and policy; assign keeper, test resources, holds, scoped grants and rollback/readback owner.
 
@@ -390,7 +390,7 @@
 
 **Stage / accountable owner:** mvp; svc-api (owner open). **Prerequisites:** G2-CORE. **Requirements:** GUD-20–21. **Decisions:** D6. **Contracts:** int-delegation int-pin. [Feature inventory](../../design/features.md) · [Decisions](../../design/decisions.md) · BDD: [security](../../design/bdd/security.feature) · [clients](../../design/bdd/clients.feature).
 
-**Acceptance and evidence:** Qualify each caller/credential/adapter scope, object/action/revision, expiry, issuance audit and wrong-scope denial; direct raw grants forbidden for restricted columns. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence. Test policy change while already-issued bearer remains usable until expiry; require mediation where immediate revocation or centralized read audit is required. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
+**Acceptance and evidence:** Qualify each caller/credential/adapter scope, object/action/revision, expiry, issuance audit and wrong-scope denial; direct raw grants forbidden for restricted rows or columns. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence. Test policy change while already-issued bearer remains usable until expiry; require mediation where immediate revocation or centralized read audit is required. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
 
 **Before:** Inventory specific caller, credential type, adapter, object/action/revision and issuer; assign keeper, test resources, holds, scoped grants and rollback/readback owner.
 
@@ -402,11 +402,11 @@
 
 **Stage / accountable owner:** mvp; svc-api (owner open). **Prerequisites:** G2-CORE. **Requirements:** GUD-20–21,28. **Decisions:** D6. **Contracts:** int-pin int-delegation. [Feature inventory](../../design/features.md) · [Decisions](../../design/decisions.md) · BDD: [security](../../design/bdd/security.feature) · [integrations](../../design/bdd/integrations.feature).
 
-**Acceptance and evidence:** Demonstrate qualified filtering before release and register output as governed copy; raw/direct access stays denied. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
+**Acceptance and evidence:** Demonstrate qualified filtering before release and register output as governed copy; raw/direct access stays denied. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence. Row-only fixture: all columns allowed but one row prohibited; verify denial of raw objects, raw caches, leaking previews and direct grants, and prove every admitted filtered output excludes that row and is registered as a governed copy. Record exact fixture, principal, policy, revision, output and verifier. Evidence must identify artifact revision, environment, configuration, fixture, observed result and verifier.
 
 **Before:** Inventory restricted policy, filtering endpoint and classified output fixture; assign keeper, test resources, holds, scoped grants and rollback/readback owner.
 
-**During:** stop on raw/direct access or prohibited field in output. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.
+**During:** stop on raw/cache/preview/direct access or prohibited row or column in output. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.
 
 **After / keeper and handoff:** handoff filter evidence and classified copies; retire eligible outputs and credentials with independent readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.
 

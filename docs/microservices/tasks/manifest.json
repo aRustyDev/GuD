@@ -485,7 +485,7 @@
         "G0-DIR",
         "G0-DATA"
       ],
-      "acceptance": "Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-column raw/cache/direct access; missing bytes are incident. Exercise the actual API \u2192 adapter int-stage round trip for both objects before verifying pinned reads.",
+      "acceptance": "Mediated HTTP reads two pinned objects across head change; deny expired/foreign pins and restricted-row or column raw/cache/preview/direct access; missing bytes are incident. Exercise the actual API \u2192 adapter int-stage round trip for both objects before verifying pinned reads.",
       "cleanup_before": "Inventory caller identity, pin leases, permitted routes, test caches and policy; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "stop on unauthorized/raw restricted access or expired-pin success; reconcile lost replies. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
       "cleanup_after": "Hand off actual API-to-adapter staging, pin and denial evidence to G0-EXIT. Remove disposable request data and eligible transient caches only; preserve the synthetic caller identity and required API bindings through G0-EXIT until G1-RET0 retires them with independent readback.",
@@ -1093,7 +1093,7 @@
       "depends_on": [
         "G2-CORE"
       ],
-      "acceptance": "Qualify each caller/credential/adapter scope, object/action/revision, expiry, issuance audit and wrong-scope denial; direct raw grants forbidden for restricted columns. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence. Test policy change while already-issued bearer remains usable until expiry; require mediation where immediate revocation or centralized read audit is required.",
+      "acceptance": "Qualify each caller/credential/adapter scope, object/action/revision, expiry, issuance audit and wrong-scope denial; direct raw grants forbidden for restricted rows or columns. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence. Test policy change while already-issued bearer remains usable until expiry; require mediation where immediate revocation or centralized read audit is required.",
       "cleanup_before": "Inventory specific caller, credential type, adapter, object/action/revision and issuer; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
       "cleanup_during": "track issued bearer expiry; stop on wrong-scope success or leaked secret. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
       "cleanup_after": "retain issued bearer test record through expiry, revoke test issuer as supported, independently test scope/expiry and hand off profile evidence. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
@@ -1114,9 +1114,9 @@
       "depends_on": [
         "G2-CORE"
       ],
-      "acceptance": "Demonstrate qualified filtering before release and register output as governed copy; raw/direct access stays denied. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence.",
+      "acceptance": "Demonstrate qualified filtering before release and register output as governed copy; raw/direct access stays denied. Alternatively record explicit deferral with negative configuration evidence: no deployment, binding, privilege or advertised capability, plus owner and reopening evidence. Row-only fixture: all columns allowed but one row prohibited; verify denial of raw objects, raw caches, leaking previews and direct grants, and prove every admitted filtered output excludes that row and is registered as a governed copy. Record exact fixture, principal, policy, revision, output and verifier.",
       "cleanup_before": "Inventory restricted policy, filtering endpoint and classified output fixture; assign keeper, test resources, holds, scoped grants and rollback/readback owner.",
-      "cleanup_during": "stop on raw/direct access or prohibited field in output. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
+      "cleanup_during": "stop on raw/cache/preview/direct access or prohibited row or column in output. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.",
       "cleanup_after": "handoff filter evidence and classified copies; retire eligible outputs and credentials with independent readback. Independently verify relevant existence, grants and access separately; record unobservable provider retention.",
       "requirements": "GUD-20\u201321,28",
       "decisions": "D6",

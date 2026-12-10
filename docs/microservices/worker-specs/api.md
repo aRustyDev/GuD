@@ -12,7 +12,7 @@ Ephemeral request state only; authority owns pins, policies and refs. Binding: d
 
 ## Failure, retry and operation
 
-Deny unauthorized or expired pins; do not follow current head silently. An issued presigned bearer grant survives until expiry; mediate when revocation or audit needs exceed that window. If a principal is prohibited from any column in an object, deny raw-file access and direct credentials for that object; use a separately qualified filtering endpoint or defer the operation. TTL and ordinary mediation without verified filtering cannot enforce column restrictions. Same command retry passes key/fingerprint to authority; transport error is not commit proof. Healthy serves traced requests; Ready requires identity, authority and required storage.
+Deny unauthorized or expired pins; do not follow current head silently. An issued presigned bearer grant survives until expiry; mediate when revocation or audit needs exceed that window. If a principal is prohibited from any row or column in an object, deny raw-file access, raw caches, leaking previews and direct credentials for that object; use a separately qualified filtering endpoint or defer the operation. Qualified output must exclude every prohibited row and column and is a new governed copy. TTL and ordinary mediation without verified filtering cannot enforce these restrictions. Same command retry passes key/fingerprint to authority; transport error is not commit proof. Healthy serves traced requests; Ready requires identity, authority and required storage.
 
 ## Contracts and grants
 
