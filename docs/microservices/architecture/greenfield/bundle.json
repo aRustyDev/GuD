@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "architecture",
+  "mode": "greenfield",
+  "application_id": "app-gud",
+  "environment": null,
+  "inputs": [
+    "../../../../README.md",
+    "../../../design/prd.md",
+    "../../../design/features.md",
+    "../../../design/spec.md",
+    "../../../design/decisions.md"
+  ],
+  "artifacts": ["index.md"]
+}
