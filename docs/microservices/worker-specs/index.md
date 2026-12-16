@@ -45,3 +45,8 @@ See the [canonical stage reconciliation](../stages/canonical/index.md) for the p
 ## Phased roadmap
 
 The proposed [delivery roadmap](../roadmap/index.md) derives milestones from the reviewed task graph.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Each active role inherits the stage-specific signal contract and operation proof. Embedded work uses the serving host. Preserve explicitly disabled roles and document their activation gate. See [gud OBS-v1](../observability.md#task-observe).

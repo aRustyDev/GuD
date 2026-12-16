@@ -16,3 +16,8 @@
 | GUD-24/25 int-recovery | Operator/recovery → isolated store and authority: verified checkpoint, policy, receipts, audit/event position and epoch; recovery principal distinct from writer. | Verify closure and schema before exposure. Mirror serves prior verified sequence and reports lag until bytes arrive and contiguous event advances. Fence old writer before new epoch; uncertain fence pauses writes and permits only verified authorized reads. |
 
 Every hop may create a copy across storage, execution, telemetry, egress or third-party custody. Verify credential scope, residency, classification, retention, encryption and recovery independently before real data. [Copy register](copy-retention.md) and [bootstrap](bootstrap.md) record open evidence.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Carry opaque correlation across the listed boundaries. Inspect automatic capture, exports and retry links with synthetic markers. Treat diagnostic copies as restricted, with sampled records separate from durable audit. See [gud OBS-v1](../observability.md#task-observe).

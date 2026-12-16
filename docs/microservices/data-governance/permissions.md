@@ -16,3 +16,8 @@
 | Independent verifier / account admin | Read resource configuration, existence and grants; no mutation. Provider read scope and procedural separation. | Retain through teardown readback, then revoke and test denial using a separate observer; verify existence separately from denied access. |
 
 Cloudflare [Workers roles](https://developers.cloudflare.com/workers/authorization/workers/) distinguish product-level creation from selected-Worker Editor; code deployment can exercise bindings. [R2 tokens](https://developers.cloudflare.com/r2/api/tokens/) distinguish account/user and bucket-scoped object permissions. [Temporary credentials](https://developers.cloudflare.com/r2/api/s3/temporary-credentials/) are derived from parent credentials and scoped/expiring, unlike single-operation presigned URLs. [Permission reference](https://developers.cloudflare.com/fundamentals/api/reference/permissions/). Viewed 2026-12-09. Routes and zone permission are not assumed: qualify explicitly only if used. Provider propagation, revocation and supported IaC scopes remain test gates.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Inventory the deployer, scoped observer, independent reviewer and sink custodian. Test intended query access and foreign denial, record sampling and retention, then restore grants and verify disposal. See [gud OBS-v1](../observability.md#task-observe).

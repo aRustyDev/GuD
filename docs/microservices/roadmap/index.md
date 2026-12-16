@@ -45,3 +45,8 @@ For every stage, inventory resources and holds before execution. During executio
 ## Decision records
 
 The proposed [architecture decision records](../adr/index.md) preserve the original D1–D7 sources and identify qualification and ownership gaps.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+Require the Observed checkpoint for each working slice before refinement and at each stage exit. Schedule isolated hosted observation at first deployment and by Prototype exit for serving Workers. Keep pilot and release gates separate. See [gud OBS-v1](../observability.md#task-observe).
