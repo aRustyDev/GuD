@@ -661,3 +661,8 @@
 **During:** reject exit on missing scoped result or unresolved obligation. Track created IDs, attempts, copies and exact revision/environment; pause on lost authorization or fence.
 
 **After / keeper and handoff:** keep serving dependencies for next stage; handoff evidence and cleanup obligations. Retire eligible temporary resources only through RET tasks; final verifier revocation checked by a separate observer. Independently verify relevant existence, grants and access separately; record unobservable provider retention.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+For each applicable task, add the matching role check after working behavior and before refinement. Include independent evidence of success, fault, recovery, signal safety and cleanup. A failed observation holds the affected path. See [gud OBS-v1](../observability.md#task-observe).

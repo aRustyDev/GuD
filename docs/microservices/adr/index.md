@@ -20,3 +20,8 @@
 | [X5](records.md#x5) | Independent self-service lifecycle | Derived proposed constraint; owner and qualification open. |
 
 D1–D7 remain provisional or conditional, with no unrecorded supersession. The source-permitted audited checker override remains an open policy decision, outside admitted fail-closed profiles; see [X2](records.md#x2). Each task and stage is planned future work.
+
+<!-- OBS-v1 -->
+## Worker observability acceptance
+
+OBS-v1 is the portfolio development requirement. Retain stronger service-specific restrictions. Any prohibited signal needs a reviewed alternative with an owner, test receipt and review trigger. Existing proposed sink and release decisions keep their status. See [gud OBS-v1](../observability.md#dec-obs-v1).
